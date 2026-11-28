@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-pts-catalog>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play to Stay: Perturb the Scroll</title>
+<style>
+:root{
+  --bg:#fbfbf8; --ink:#1c1c1a; --mute:#9a9a95; --rule:#1c1c1a;
+  --paper:#e9e7e1; --gap:16px; --margin:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* 12 column grid */
+.page{max-width:1440px;margin:0 auto;padding:var(--margin);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);min-height:100vh}
+.side{grid-column:1/4;position:sticky;top:var(--margin);align-self:start}
+main{grid-column:4/13}
+
+.title{font-size:13px;padding:30px 0 0;height:96px}
+.side hr{border:0;border-top:1px solid var(--rule);margin:0 0 22px}
+nav a{display:block;font-size:17px;color:var(--mute);text-decoration:none;padding:4px 0;cursor:pointer}
+nav a.on,nav a:hover{color:var(--ink)}
+.side .foot{margin-top:40px;font-size:12px;color:var(--mute)}
+
+section{display:none;padding-top:96px}
+section.on{display:block}
+.sub{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap)}
+
+/* projection */
+.plates{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap);grid-auto-rows:4px;grid-auto-flow:row dense}
+.fig .art{position:relative;width:100%;background:var(--paper);overflow:hidden}
+.fig.live .art{background:#000}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{display:flex;justify-content:space-between;font-size:12px;padding-top:8px}
+.cap span:first-child b{font-weight:400;color:var(--mute);margin-left:6px}
+.livetag{position:absolute;left:10px;top:10px;font-size:11px;color:#e9e9e4;display:flex;align-items:center;gap:6px}
+.livetag i{width:6px;height:6px;border-radius:50%;background:#e9e9e4;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.note{grid-column:1/7;font-size:13px;color:var(--mute);margin:8px 0 40px}
+
+/* archive of sites */
+.intro{grid-column:1/7;font-size:15px;color:var(--mute);margin-bottom:36px}
+.intro i{font-style:italic}
+.cards{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap);row-gap:40px}
+.card{grid-column:span 3;cursor:pointer}
+.card .img,.plate .img{width:100%;aspect-ratio:1640/780;background:#000;overflow:hidden}
+.card img,.plate img{width:100%;height:100%;object-fit:cover;display:block}
+.card .img{position:relative}
+.card .img .count{position:absolute;right:8px;bottom:8px;font-size:11px;color:#e9e9e4}
+.card:hover img{opacity:.9}
+.card .cap,.plate .cap{display:flex;justify-content:space-between;font-size:12px;padding-top:8px}
+.card .cap span:first-child b{font-weight:400;margin-left:6px;color:var(--ink)}
+.card .sub2,.plate .sub2{font-size:12px;color:var(--mute);padding-top:2px}
+.plate{grid-column:span 3}
+.plate .txt{font-size:13px;line-height:1.45;padding-top:10px}
+.back a{display:inline-block;font-size:13px;color:var(--mute);cursor:pointer;margin-bottom:28px;text-decoration:none}
+.back a::before{content:"← "}.back a:hover{color:var(--ink)}
+.head{margin-bottom:28px;align-items:baseline}
+.hname{grid-column:1/5;font-size:22px}
+.hstat{grid-column:5/10;font-size:13px;color:var(--mute);text-align:right}
+#srcnote{margin-top:48px}
+.empty{grid-column:1/-1;font-size:14px;color:var(--mute)}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.plate{grid-column:span 1}.intro,.hname,.hstat{grid-column:1/-1;text-align:left}}
+
+/* text sections */
+.lede{grid-column:1/7;font-size:22px;line-height:1.32;margin-bottom:44px}
+.lede em{font-style:normal;color:var(--mute)}
+.def{grid-column:1/4;font-size:13px;margin-bottom:44px}
+.def b{display:block;font-weight:400;color:var(--mute);margin-bottom:6px}
+.body{grid-column:1/7;font-size:16px;line-height:1.6}
+.body p{margin-bottom:1em}
+.body h3{font-size:12px;font-weight:400;color:var(--mute);margin:40px 0 12px;text-transform:uppercase;letter-spacing:.04em}
+.refs p{font-size:13px;line-height:1.5;padding-left:2em;text-indent:-2em;margin-bottom:.7em}
+.side-note{grid-column:7/10;font-size:13px;color:var(--mute)}
+
+.btn{display:inline-block;background:#ececea;padding:12px 22px;font-size:15px;text-decoration:none;margin:4px 0 36px}
+.btn:hover{background:#e2e2df}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:10px 0;border-top:1px solid #e3e3e0}
+ol.steps li::before{content:"(0" counter(s) ")";color:var(--mute);font-size:13px;padding-top:2px}
+code{font-family:inherit;background:#efefec;padding:1px 5px}
+table.vars{width:100%;border-collapse:collapse;font-size:14px}
+table.vars td{padding:10px 0;border-top:1px solid #e3e3e0;vertical-align:top}
+table.vars td:first-child{width:44px;color:var(--mute);font-size:13px}
+table.vars td:nth-child(2){width:28%}
+table.vars td:nth-child(3){color:#55554f}
+
+.src{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap);border-top:1px solid #e3e3e0;padding:16px 0}
+.src .n{grid-column:1/2;font-size:13px;color:var(--mute)}
+.src .t{grid-column:2/6}
+.src .t small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.src .w{grid-column:6/10;font-size:14px;color:#55554f}
+
+@media (max-width:900px){
+  .page{grid-template-columns:repeat(4,minmax(0,1fr));padding:16px}
+  .side{grid-column:1/-1;position:static}
+  .title{height:auto;padding:8px 0 20px}
+  nav{display:flex;gap:16px;flex-wrap:wrap}
+  main{grid-column:1/-1}
+  section{padding-top:28px}
+  .plates,.sub,.src{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .plates .fig{grid-column:1/-1 !important}
+  .lede,.def,.body,.note,.side-note{grid-column:1/-1}
+  .src .n{grid-column:1/2}.src .t{grid-column:2/5}.src .w{grid-column:2/5;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="side">
+    <div class="title">Play to Stay: Perturb the Scroll</div>
+    <hr>
+    <nav>
+      <a data-s="proposal">Proposal</a>
+      <a data-s="extension">Web Extension</a>
+      <a data-s="projection">Projection</a>
+      <a data-s="research">Research</a>
+    </nav>
+    <div class="foot">Parts of Speech, Fall 2026<br>Harvard Graduate School of Design</div>
+  </aside>
+
+  <main>
+    <!-- PROPOSAL -->
+    <section id="proposal">
+      <div class="sub">
+        <div class="body">
+          <p>In the pursuit of seamlessness, the ease of an interaction can come at the expense of our awareness of it. Don Norman and Jakob Nielsen describe the first requirement for an exemplary user experience as meeting the exact needs of the customer, without fuss or bother (Norman and Nielsen n.d.). Yet the ease with which we engage with an interface is not necessarily an indication of how well it serves us. When an interface is designed to sustain engagement, even an activity we intentionally initiate can continue beyond our conscious consideration of it. So what happens when seamlessness serves the interests of the system while diminishing our awareness of the act itself?</p>
+          <p>The infinite scroll exemplifies this tension. As our attention is directed toward the continuous consumption of content, the act of scrolling itself recedes from awareness. Without a perceptible sense of accumulation, each flick of the finger demands little consideration of the ones that preceded it. In removing fuss and bother from the interface, we may also remove the cues that anchor us in time. This loss of temporal awareness echoes what Natasha Dow Schüll (2012) describes as “the zone” in machine gambling, where the rhythmic repetition of an action sustains a state in which the goal is no longer to win, but simply to stay. Although scrolling and machine gambling operate within different contexts, Schüll’s research offers a way of understanding how the design of an interface can mediate our experience of time.</p>
+          <p>The problem is not seamlessness itself, but the assumption that friction is inherently bad. Bjork and Bjork’s (2020) research on desirable difficulties demonstrates that conditions which impede immediate performance can enhance long-term learning and retention. These findings challenge the tendency to evaluate an experience through its immediate ease. Chalmers and MacColl (2003) similarly reconsider the pursuit of invisibility through seamful design, where revealing the characteristics and limitations of a system can expose the richness of the medium. Together, these perspectives challenge effortlessness as the primary measure of a desirable interaction. Friction can become productive when it reveals what a seamless interaction leaves unnoticed.</p>
+          <p>Play to Stay: Perturb the Scroll explores this proposition by giving material qualities to an otherwise weightless interaction. Taking cues from physics and fluid dynamics, the project treats the scroll as a system susceptible to perturbation. Anatole Lécuyer’s (2009) research on pseudo-haptic feedback demonstrates how visual cues can alter our perception of physical properties without corresponding physical forces. The interplay between visual perception and physical inference allows qualities such as weight, distance, resistance, and rhythm to become expressions of our activity on the interface. Perturbation shifts our attention from what we consume to how we engage with it.</p>
+          <p>To stay, you must play. It is an ode to the gambling loop, turned on its head. Where the machine minimizes interruptions to sustain engagement, Play to Stay makes perturbation a condition of participation. Rather than imposing friction as an obstacle to overcome, the project invites the user to experiment with different variables of an interaction. These disruptions become something to engage with rather than something to move through. The project challenges the presumed opposition between friction and pleasure, exploring how the experience of disruption can itself become desirable.</p>
+          <p>Seamless design asks nothing of the hand, so the hand disappears. Play to Stay asks something back. Through agitation or delight, perturbation invites us to become aware of and participate in the condition of our interaction. Friction is now not a flaw to be eliminated, but an anchor in an otherwise uninterrupted flow. In making the act of interaction perceptible, Play to Stay proposes an alternative to the pursuit of seamlessness, where the value of an interface lies not only in how effortlessly we move through it, but in how consciously we engage with it.</p>
+          <h3>References</h3>
+          <div class="refs">
+            <p>Bjork, Robert A., and Elizabeth L. Bjork. 2020. “Desirable Difficulties in Theory and Practice.” <i>Journal of Applied Research in Memory and Cognition</i> 9 (4): 475–79.</p>
+            <p>Chalmers, Matthew, and Ian MacColl. 2003. “Seamful and Seamless Design in Ubiquitous Computing.” Paper presented at the workshop At the Crossroads: The Interaction of HCI and Systems Issues in UbiComp, UbiComp 2003, Seattle, WA.</p>
+            <p>Lécuyer, Anatole. 2009. “Simulating Haptic Feedback Using Vision: A Survey of Research and Applications of Pseudo-Haptic Feedback.” <i>Presence: Teleoperators and Virtual Environments</i> 18 (1): 39–53.</p>
+            <p>Norman, Don, and Jakob Nielsen. n.d. “The Definition of User Experience (UX).” Nielsen Norman Group. https://www.nngroup.com/articles/definition-user-experience/.</p>
+            <p>Schüll, Natasha Dow. 2012. <i>Addiction by Design: Machine Gambling in Las Vegas</i>. Princeton, NJ: Princeton University Press.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEB EXTENSION -->
+    <section id="extension">
+      <div class="sub">
+        <p class="lede">A Chrome extension that perturbs any page you scroll. Nine toggles sit in a panel at the edge of the screen. With every variable off, the page is grounded and will not move.</p>
+        <div class="body">
+          <a class="btn" href="play-to-stay-extension.zip" download>Download extension (.zip)</a>
+          <h3>Install</h3>
+          <ol class="steps">
+            <li><span>Unzip the download into a folder you will keep.</span></li>
+            <li><span>Open <code>chrome://extensions</code> in Chrome.</span></li>
+            <li><span>Turn on Developer mode in the top right corner.</span></li>
+            <li><span>Choose Load unpacked and select the unzipped folder.</span></li>
+            <li><span>Open any page, switch on a variable in the panel, and scroll.</span></li>
+            <li><span>Click the extension’s icon in the toolbar to turn Play to Stay on or off. Off, every page scrolls as usual.</span></li>
+            <li><span>With the extension installed, your own sessions appear on this catalog’s Projection page.</span></li>
+          </ol>
+          <h3>Variables</h3>
+          <table class="vars">
+            <tr><td>(01)</td><td>Exertion</td><td>The scroll tires the longer you go, dragging with fatigue.</td></tr>
+            <tr><td>(02)</td><td>Pixels Drawn</td><td>Images arrive dithered, drawn pixel by pixel.</td></tr>
+            <tr><td>(03)</td><td>Burden</td><td>Everything consumed adds weight, and the page blurs as it builds.</td></tr>
+            <tr><td>(04)</td><td>Dilatancy</td><td>The page thickens when you rush and yields when you slow.</td></tr>
+            <tr><td>(05)</td><td>Elevation</td><td>Dense content is high ground, slower to climb and quicker downhill.</td></tr>
+            <tr><td>(06)</td><td>Duration</td><td>The page drains of color the longer you stay.</td></tr>
+            <tr><td>(07)</td><td>Deposition</td><td>Where the hand lingers, the text bleeds like wet ink.</td></tr>
+            <tr><td>(08)</td><td>Distance</td><td>Meters pass in the margin, marking how far you have gone.</td></tr>
+            <tr><td>(09)</td><td>Cadence</td><td>Words scramble when the flicking turns frantic.</td></tr>
+          </table>
+        </div>
+        <div class="side-note">Felt in the hand: exertion, burden, dilatancy, elevation.<br><br>Seen on the surface: pixels drawn, duration, deposition, distance.<br><br>Registered in the mind: cadence.</div>
+      </div>
+    </section>
+
+    <!-- PROJECTION -->
+    <section id="projection">
+      <div id="sitesview">
+        <div class="sub"><p class="intro">Every session the extension records becomes a plate in <i>An Album of Scrolling Motion</i>. The plates are gathered here by the site they were scrolled on. Only the site’s name is kept, never the pages themselves.</p></div>
+        <div class="cards" id="sites"></div>
+      </div>
+      <div id="albumview" hidden>
+        <div class="sub"><div class="back"><a id="back">All sites</a></div></div>
+        <div class="sub head"><div class="hname" id="aname"></div><div class="hstat" id="astat"></div></div>
+        <div class="cards" id="plates"></div>
+      </div>
+      <div class="sub"><p class="note" id="srcnote"></p></div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <div class="sub">
+        <p class="lede">Sources on seamlessness, compulsion, difficulty and touch, and the books of flow photographs the projection is drawn from.</p>
+      </div>
+      <div class="body" style="max-width:none"><h3>Texts</h3></div>
+      <div class="src"><div class="n">(01)</div><div class="t">Addiction by Design<small>Natasha Dow Schüll, 2012</small></div><div class="w">Machines tuned to hold players in the zone, where they play not to win but to stay. The model for the infinite scroll.</div></div>
+      <div class="src"><div class="n">(02)</div><div class="t">Seamful and Seamless Design in Ubiquitous Computing<small>Matthew Chalmers and Ian MacColl, 2003</small></div><div class="w">Weiser’s beautiful seams. Letting a system be itself and making its seams a resource rather than hiding them.</div></div>
+      <div class="src"><div class="n">(03)</div><div class="t">Desirable Difficulties in Theory and Practice<small>Robert A. Bjork and Elizabeth L. Bjork, 2020</small></div><div class="w">Conditions that slow us down are what make experience last. The case for friction.</div></div>
+      <div class="src"><div class="n">(04)</div><div class="t">Simulating Haptic Feedback Using Vision<small>Anatole Lécuyer, 2009</small></div><div class="w">Pseudo-haptics. Resistance felt through what is seen, the method behind the felt variables.</div></div>
+      <div class="src"><div class="n">(05)</div><div class="t">The Definition of User Experience<small>Don Norman and Jakob Nielsen</small></div><div class="w">“Without fuss or bother.” The ideal the project pushes against.</div></div>
+      <div class="body" style="max-width:none"><h3>Visual references</h3></div>
+      <div class="src"><div class="n">(06)</div><div class="t">An Album of Fluid Motion<small>Milton Van Dyke, 1982</small></div><div class="w">Flows made visible by dye, smoke and the obstacles set in their path. The language of the projection.</div></div>
+      <div class="src"><div class="n">(07)</div><div class="t">A Gallery of Fluid Motion<small>M. Samimy, K. S. Breuer, L. G. Leal and P. H. Steen, 2003</small></div><div class="w">Plates of one flow under changing conditions, the model for isolating each variable.</div></div>
+      <div class="src"><div class="n">(08)</div><div class="t">Scientific plates and figure drawings<small>Nineteenth and early twentieth century</small></div><div class="w">Ink on paper, stipple and hand-drawn contour. The drawn quality of the nine figures.</div></div>
+    </section>
+  </main>
+</div>
+
+<script src="archive.js"></script>
+<script>
+/* ---------- sections ---------- */
+const links = [...document.querySelectorAll('nav a')];
+function show(id) {
+  if (!document.getElementById(id)) id = 'projection';
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  links.forEach(a => a.classList.toggle('on', a.dataset.s === id));
+}
+links.forEach(a => a.onclick = () => { history.replaceState(null, '', '#' + a.dataset.s); show(a.dataset.s); closeSite(); });
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+/* ---------- the archive: plates gathered by site ---------- */
+// the sample archive ships with the catalog; your own plates replace it when the extension is installed
+let PLATES = (window.PTS_ARCHIVE || []), MINE = false;
+const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mmss = t => { t = Math.round(t || 0); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0'); };
+const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+function bySite() {
+  const m = new Map();
+  PLATES.forEach(p => { const k = p.site || 'Unrecorded site'; if (!m.has(k)) m.set(k, []); m.get(k).push(p); });
+  return [...m.entries()].map(([site, ps]) => ({ site, ps, secs: ps.reduce((a, p) => a + (p.secs || 0), 0), meters: ps.reduce((a, p) => a + (p.meters || 0), 0), last: ps[ps.length - 1] }))
+    .sort((a, b) => b.ps.length - a.ps.length || b.secs - a.secs);
+}
+let OPEN = null;
+function render() {
+  const sites = bySite(), el = document.getElementById('sites');
+  el.innerHTML = sites.length ? sites.map((s, i) => `
+    <div class="card" data-site="${esc(s.site)}">
+      <div class="img"><img src="${s.last.img}" alt=""></div>
+      <div class="cap"><span>(${String(i + 1).padStart(2, '0')})<b>${esc(s.site)}</b></span><span>${s.ps.length} session${s.ps.length === 1 ? '' : 's'}</span></div>
+      <div class="sub2">${mmss(s.secs)} · ${s.meters.toFixed(2)} m</div>
+    </div>`).join('') : '<p class="empty">No sessions yet. Open the projection from the extension’s panel, scroll a site, and each finished session becomes a plate here.</p>';
+  el.querySelectorAll('.card').forEach(c => c.onclick = () => openSite(c.dataset.site));
+  document.getElementById('srcnote').textContent = MINE ? 'Showing the sessions recorded by the extension on this computer.' : 'Showing a sample archive recorded during testing. With the extension installed, your own sessions appear here instead.';
+  if (OPEN) openSite(OPEN);
+}
+function openSite(site) {
+  const s = bySite().find(x => x.site === site); if (!s) return closeSite();
+  OPEN = site;
+  document.getElementById('sitesview').hidden = true; document.getElementById('albumview').hidden = false;
+  document.getElementById('aname').textContent = s.site;
+  document.getElementById('astat').textContent = `${s.ps.length} session${s.ps.length === 1 ? '' : 's'} · ${mmss(s.secs)} · ${s.meters.toFixed(2)} m`;
+  document.getElementById('plates').innerHTML = s.ps.map(p => `
+    <figure class="plate">
+      <div class="img"><img src="${p.img}" alt=""></div>
+      <div class="txt"><b>${p.n}. ${esc(p.title)}.</b> ${esc(p.body)}</div>
+      <div class="sub2">${mmss(p.secs)} · ${(p.meters || 0).toFixed(2)} m${p.date ? ' · ' + day(p.date) : ''}</div>
+    </figure>`).join('');
+  window.scrollTo(0, 0);
+}
+function closeSite() { OPEN = null; document.getElementById('sitesview').hidden = false; document.getElementById('albumview').hidden = true; }
+document.getElementById('back').onclick = closeSite;
+
+// your own plates, passed in by the extension
+window.addEventListener('message', e => {
+  if (!e.data || e.data.pts !== 'plates' || !Array.isArray(e.data.plates)) return;
+  if (!e.data.plates.length && !MINE) return;          // nothing recorded yet: keep the sample
+  PLATES = e.data.plates; MINE = true; render();
+});
+window.postMessage({ pts: 'want-plates' }, '*');
+
+render();
+show(location.hash.slice(1) || 'projection');
+</script>
+</body>
+</html>
