@@ -10,10 +10,11 @@
 :root{
   --bg:#fbfbf8; --ink:#1c1c1a; --mute:#9a9a95; --rule:#1c1c1a;
   --paper:#e9e7e1; --gap:16px; --margin:24px;
+  --t:16px; --ts:13px;   /* the only two type sizes: reading, and labels */
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:var(--t);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 
 /* 12 column grid */
@@ -21,11 +22,11 @@ a{color:inherit}
 .side{grid-column:1/4;position:sticky;top:var(--margin);align-self:start}
 main{grid-column:4/13}
 
-.title{font-size:13px;padding:30px 0 0;height:96px}
+.title{font-size:var(--t);padding:30px 0 0;height:96px}
 .side hr{border:0;border-top:1px solid var(--rule);margin:0 0 22px}
-nav a{display:block;font-size:17px;color:var(--mute);text-decoration:none;padding:4px 0;cursor:pointer}
+nav a{display:block;font-size:var(--t);color:var(--mute);text-decoration:none;padding:4px 0;cursor:pointer}
 nav a.on,nav a:hover{color:var(--ink)}
-.side .foot{margin-top:40px;font-size:12px;color:var(--mute)}
+.side .foot{margin-top:40px;font-size:var(--ts);color:var(--mute)}
 
 section{display:none;padding-top:96px}
 section.on{display:block}
@@ -36,15 +37,15 @@ section.on{display:block}
 .fig .art{position:relative;width:100%;background:var(--paper);overflow:hidden}
 .fig.live .art{background:#000}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cap{display:flex;justify-content:space-between;font-size:12px;padding-top:8px}
+.cap{display:flex;justify-content:space-between;font-size:var(--ts);padding-top:8px}
 .cap span:first-child b{font-weight:400;color:var(--mute);margin-left:6px}
 .livetag{position:absolute;left:10px;top:10px;font-size:11px;color:#e9e9e4;display:flex;align-items:center;gap:6px}
 .livetag i{width:6px;height:6px;border-radius:50%;background:#e9e9e4;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
-.note{grid-column:1/7;font-size:13px;color:var(--mute);margin:8px 0 40px}
+.note{grid-column:1/7;font-size:var(--ts);color:var(--mute);margin:8px 0 40px}
 
 /* archive of sites */
-.intro{grid-column:1/7;font-size:15px;color:var(--mute);margin-bottom:36px}
+.intro{grid-column:1/7;font-size:var(--t);color:var(--mute);margin-bottom:36px}
 .intro i{font-style:italic}
 .cards{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap);row-gap:40px}
 .card{grid-column:span 3;cursor:pointer}
@@ -53,48 +54,49 @@ section.on{display:block}
 .card .img{position:relative}
 .card .img .count{position:absolute;right:8px;bottom:8px;font-size:11px;color:#e9e9e4}
 .card:hover img{opacity:.9}
-.card .cap,.plate .cap{display:flex;justify-content:space-between;font-size:12px;padding-top:8px}
+.card .cap,.plate .cap{display:flex;justify-content:space-between;font-size:var(--ts);padding-top:8px}
 .card .cap span:first-child b{font-weight:400;margin-left:6px;color:var(--ink)}
-.card .sub2,.plate .sub2{font-size:12px;color:var(--mute);padding-top:2px}
+.card .sub2,.plate .sub2{font-size:var(--ts);color:var(--mute);padding-top:2px}
 .plate{grid-column:span 3}
-.plate .txt{font-size:13px;line-height:1.45;padding-top:10px}
-.back a{display:inline-block;font-size:13px;color:var(--mute);cursor:pointer;margin-bottom:28px;text-decoration:none}
+.plate .txt{font-size:var(--ts);line-height:1.45;padding-top:10px}
+.back a{display:inline-block;font-size:var(--ts);color:var(--mute);cursor:pointer;margin-bottom:28px;text-decoration:none}
 .back a::before{content:"← "}.back a:hover{color:var(--ink)}
 .head{margin-bottom:28px;align-items:baseline}
-.hname{grid-column:1/5;font-size:22px}
-.hstat{grid-column:5/10;font-size:13px;color:var(--mute);text-align:right}
+.hname{grid-column:1/5;font-size:var(--t)}
+.hstat{grid-column:5/10;font-size:var(--ts);color:var(--mute);text-align:right}
 #srcnote{margin-top:48px}
-.empty{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.empty{grid-column:1/-1;font-size:var(--t);color:var(--mute)}
 @media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.plate{grid-column:span 1}.intro,.hname,.hstat{grid-column:1/-1;text-align:left}}
 
 /* text sections */
-.lede{grid-column:1/7;font-size:22px;line-height:1.32;margin-bottom:44px}
+.lede{grid-column:1/7;font-size:var(--t);line-height:1.6;margin-bottom:40px}
 .lede em{font-style:normal;color:var(--mute)}
-.def{grid-column:1/4;font-size:13px;margin-bottom:44px}
+.def{grid-column:1/4;font-size:var(--ts);margin-bottom:44px}
 .def b{display:block;font-weight:400;color:var(--mute);margin-bottom:6px}
-.body{grid-column:1/7;font-size:16px;line-height:1.6}
+.body{grid-column:1/7;font-size:var(--t);line-height:1.6}
 .body p{margin-bottom:1em}
-.body h3{font-size:12px;font-weight:400;color:var(--mute);margin:40px 0 12px;text-transform:uppercase;letter-spacing:.04em}
-.refs p{font-size:13px;line-height:1.5;padding-left:2em;text-indent:-2em;margin-bottom:.7em}
-.side-note{grid-column:7/10;font-size:13px;color:var(--mute)}
+.body h3{font-size:var(--ts);font-weight:400;color:var(--mute);margin:40px 0 12px;text-transform:uppercase;letter-spacing:.04em}
+.refs p{font-size:var(--ts);line-height:1.5;padding-left:2em;text-indent:-2em;margin-bottom:.7em}
 
-.btn{display:inline-block;background:#ececea;padding:12px 22px;font-size:15px;text-decoration:none;margin:4px 0 36px}
+.btn{display:inline-block;background:#ececea;padding:12px 22px;font-size:var(--t);text-decoration:none;margin:4px 0 36px}
 .btn:hover{background:#e2e2df}
 ol.steps{list-style:none;counter-reset:s}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:10px 0;border-top:1px solid #e3e3e0}
-ol.steps li::before{content:"(0" counter(s) ")";color:var(--mute);font-size:13px;padding-top:2px}
+ol.steps li::before{content:"(0" counter(s) ")";color:var(--mute);font-size:var(--ts);padding-top:2px}
 code{font-family:inherit;background:#efefec;padding:1px 5px}
-table.vars{width:100%;border-collapse:collapse;font-size:14px}
+.chromelink{text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.copied{font-style:normal;color:var(--mute);margin-left:8px;font-size:var(--ts)}
+table.vars{width:100%;border-collapse:collapse;font-size:var(--t)}
 table.vars td{padding:10px 0;border-top:1px solid #e3e3e0;vertical-align:top}
-table.vars td:first-child{width:44px;color:var(--mute);font-size:13px}
+table.vars td:first-child{width:44px;color:var(--mute);font-size:var(--ts)}
 table.vars td:nth-child(2){width:28%}
 table.vars td:nth-child(3){color:#55554f}
 
 .src{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap);border-top:1px solid #e3e3e0;padding:16px 0}
-.src .n{grid-column:1/2;font-size:13px;color:var(--mute)}
+.src .n{grid-column:1/2;font-size:var(--ts);color:var(--mute)}
 .src .t{grid-column:2/6}
-.src .t small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-.src .w{grid-column:6/10;font-size:14px;color:#55554f}
+.src .t small{display:block;color:var(--mute);font-size:var(--ts);margin-top:2px}
+.src .w{grid-column:6/10;font-size:var(--t);color:#55554f}
 
 @media (max-width:900px){
   .page{grid-template-columns:repeat(4,minmax(0,1fr));padding:16px}
@@ -105,7 +107,7 @@ table.vars td:nth-child(3){color:#55554f}
   section{padding-top:28px}
   .plates,.sub,.src{grid-template-columns:repeat(4,minmax(0,1fr))}
   .plates .fig{grid-column:1/-1 !important}
-  .lede,.def,.body,.note,.side-note{grid-column:1/-1}
+  .lede,.def,.body,.note{grid-column:1/-1}
   .src .n{grid-column:1/2}.src .t{grid-column:2/5}.src .w{grid-column:2/5;margin-top:6px}
 }
 </style>
@@ -156,7 +158,7 @@ table.vars td:nth-child(3){color:#55554f}
           <h3>Install</h3>
           <ol class="steps">
             <li><span>Unzip the download into a folder you will keep.</span></li>
-            <li><span>Open <code>chrome://extensions</code> in Chrome.</span></li>
+            <li><span>Open <a class="chromelink" href="chrome://extensions" title="Copy, then paste into the address bar">chrome://extensions</a> in Chrome. <em class="copied" hidden>Copied. Paste it into the address bar.</em></span></li>
             <li><span>Turn on Developer mode in the top right corner.</span></li>
             <li><span>Choose Load unpacked and select the unzipped folder.</span></li>
             <li><span>Open any page, switch on a variable in the panel, and scroll.</span></li>
@@ -176,7 +178,6 @@ table.vars td:nth-child(3){color:#55554f}
             <tr><td>(09)</td><td>Cadence</td><td>Words scramble when the flicking turns frantic.</td></tr>
           </table>
         </div>
-        <div class="side-note">Felt in the hand: exertion, burden, dilatancy, elevation.<br><br>Seen on the surface: pixels drawn, duration, deposition, distance.<br><br>Registered in the mind: cadence.</div>
       </div>
     </section>
 
@@ -224,6 +225,14 @@ function show(id) {
 }
 links.forEach(a => a.onclick = () => { history.replaceState(null, '', '#' + a.dataset.s); show(a.dataset.s); closeSite(); });
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+/* ---------- chrome://extensions link ---------- */
+// Chrome does not let a web page open its internal pages, so clicking copies the address to paste
+document.querySelectorAll('.chromelink').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const done = () => { const m = a.parentNode.querySelector('.copied'); if (m) { m.hidden = false; clearTimeout(a._t); a._t = setTimeout(() => m.hidden = true, 3000); } };
+  if (navigator.clipboard) navigator.clipboard.writeText('chrome://extensions').then(done, done); else done();
+}));
 
 /* ---------- the archive: plates gathered by site ---------- */
 // the sample archive ships with the catalog; your own plates replace it when the extension is installed
