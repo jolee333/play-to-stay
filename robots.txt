@@ -1,0 +1,3 @@
+# keeps crawlers away until the catalog is ready to share
+User-agent: *
+Disallow: /
