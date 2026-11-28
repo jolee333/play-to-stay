@@ -11,6 +11,7 @@
   --bg:#fbfbf9; --ink:#1c1c1a; --mute:#9a9a95; --rule:#1c1c1a;
   --paper:#e9e7e1; --gap:16px; --margin:24px;
   --t:16px; --ts:13px;   /* the only two type sizes: reading, and labels */
+  --s1:8px; --s2:24px; --s3:48px;   /* the only three gaps: label to its image, inside a block, between blocks */
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -23,10 +24,10 @@ a{color:inherit}
 main{grid-column:4/13}
 
 .title{font-size:var(--t);padding:30px 0 0;height:96px}
-.side hr{border:0;border-top:1px solid var(--rule);margin:0 0 22px}
+.side hr{border:0;border-top:1px solid var(--rule);margin:0 0 var(--s2)}
 nav a{display:block;font-size:var(--t);color:var(--mute);text-decoration:none;padding:4px 0;cursor:pointer}
 nav a.on,nav a:hover{color:var(--ink)}
-.side .foot{margin-top:40px;font-size:var(--ts);color:var(--mute)}
+.side .foot{margin-top:var(--s3);font-size:var(--ts);color:var(--mute)}
 
 section{display:none;padding-top:96px}
 section.on{display:block}
@@ -37,48 +38,48 @@ section.on{display:block}
 .fig .art{position:relative;width:100%;background:var(--paper);overflow:hidden}
 .fig.live .art{background:#000}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cap{display:flex;justify-content:space-between;font-size:var(--ts);padding-top:8px}
+.cap{display:flex;justify-content:space-between;font-size:var(--ts);padding-top:var(--s1)}
 .cap span:first-child b{font-weight:400;color:var(--mute);margin-left:6px}
 .livetag{position:absolute;left:10px;top:10px;font-size:11px;color:#e9e9e4;display:flex;align-items:center;gap:6px}
 .livetag i{width:6px;height:6px;border-radius:50%;background:#e9e9e4;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
-.note{grid-column:1/7;font-size:var(--ts);color:var(--mute);margin:8px 0 40px}
+.note{grid-column:1/7;font-size:var(--ts);color:var(--mute);margin:var(--s1) 0 var(--s3)}
 
 /* archive of sites */
-.intro{grid-column:1/7;font-size:var(--t);color:var(--mute);margin-bottom:36px}
+.intro{grid-column:1/7;font-size:var(--t);color:var(--mute);margin-bottom:var(--s3)}
 .intro i{font-style:italic}
-.cards{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap);row-gap:40px}
+.cards{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--s3)}
 .card{grid-column:span 3;cursor:pointer}
 .card .img,.plate .img{width:100%;aspect-ratio:1640/780;background:#000;overflow:hidden}
 .card img,.plate img{width:100%;height:100%;object-fit:cover;display:block}
 .card .img{position:relative}
 .card .img .count{position:absolute;right:8px;bottom:8px;font-size:11px;color:#e9e9e4}
 .card:hover img{opacity:.9}
-.card .cap,.plate .cap{display:flex;justify-content:space-between;font-size:var(--ts);padding-top:8px}
+.card .cap,.plate .cap{display:flex;justify-content:space-between;font-size:var(--ts);padding-top:var(--s1)}
 .card .cap span:first-child b{font-weight:400;margin-left:6px;color:var(--ink)}
 .card .sub2,.plate .sub2{font-size:var(--ts);color:var(--mute);padding-top:2px}
 .plate{grid-column:span 3}
 .plate .txt{font-size:var(--ts);line-height:1.45;padding-top:10px}
-.back a{display:inline-block;font-size:var(--ts);color:var(--mute);cursor:pointer;margin-bottom:28px;text-decoration:none}
+.back a{display:inline-block;font-size:var(--ts);color:var(--mute);cursor:pointer;margin-bottom:var(--s3);text-decoration:none}
 .back a::before{content:"← "}.back a:hover{color:var(--ink)}
-.head{margin-bottom:28px;align-items:baseline}
+.head{margin-bottom:var(--s3);align-items:baseline}
 .hname{grid-column:1/5;font-size:var(--t)}
 .hstat{grid-column:5/10;font-size:var(--ts);color:var(--mute);text-align:right}
-#srcnote{margin-top:48px}
+#srcnote{margin-top:var(--s3)}
 .empty{grid-column:1/-1;font-size:var(--t);color:var(--mute)}
 @media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.plate{grid-column:span 1}.intro,.hname,.hstat{grid-column:1/-1;text-align:left}}
 
 /* text sections */
-.lede{grid-column:1/7;font-size:var(--t);line-height:1.6;margin-bottom:40px}
+.lede{grid-column:1/7;font-size:var(--t);line-height:1.6;margin-bottom:var(--s3)}
 .lede em{font-style:normal;color:var(--mute)}
 .def{grid-column:1/4;font-size:var(--ts);margin-bottom:44px}
 .def b{display:block;font-weight:400;color:var(--mute);margin-bottom:6px}
 .body{grid-column:1/7;font-size:var(--t);line-height:1.6}
 .body p{margin-bottom:1em}
-.body h3{font-size:var(--ts);font-weight:400;color:var(--mute);margin:40px 0 12px;text-transform:uppercase;letter-spacing:.04em}
+.body h3{font-size:var(--ts);font-weight:400;color:var(--mute);margin:var(--s3) 0 12px;text-transform:uppercase;letter-spacing:.04em}
 .refs p{font-size:var(--ts);line-height:1.5;padding-left:2em;text-indent:-2em;margin-bottom:.7em}
 
-.btn{display:inline-block;background:#ececea;padding:12px 22px;font-size:var(--t);text-decoration:none;margin:4px 0 36px}
+.btn{display:inline-block;background:#ececea;padding:12px 22px;font-size:var(--t);text-decoration:none;margin:4px 0 var(--s3)}
 .btn:hover{background:#e2e2df}
 ol.steps{list-style:none;counter-reset:s}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:10px 0;border-top:1px solid #e3e3e0}
@@ -110,6 +111,19 @@ table.vars td:nth-child(3){color:#55554f}
   .lede,.def,.body,.note{grid-column:1/-1}
   .src .n{grid-column:1/2}.src .t{grid-column:2/5}.src .w{grid-column:2/5;margin-top:6px}
 }
+
+/* research: an index sheet, one small image per cell, numbered like an archive */
+.index{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--s3);align-items:end}
+.ix{margin:0;cursor:zoom-in}
+.ixl{display:flex;justify-content:space-between;font-size:var(--ts);padding-top:var(--s1)}
+.ixi{display:block}
+.ixi img{width:auto;height:auto;max-width:100%;max-height:260px;display:block}
+#lb{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:40px}
+#lb[hidden]{display:none}
+#lb figure{margin:0;max-width:min(1000px,100%);text-align:left}
+#lb img{max-width:100%;max-height:78vh;display:block}
+#lb figcaption{font-size:var(--ts);margin-top:12px;max-width:640px}
+@media (max-width:900px){.index{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s3)}}
 </style>
 </head>
 <body>
@@ -145,6 +159,7 @@ table.vars td:nth-child(3){color:#55554f}
             <p>Norman, Don, and Jakob Nielsen. n.d. “The Definition of User Experience (UX).” Nielsen Norman Group. https://www.nngroup.com/articles/definition-user-experience/.</p>
             <p>Schüll, Natasha Dow. 2012. <i>Addiction by Design: Machine Gambling in Las Vegas</i>. Princeton, NJ: Princeton University Press.</p>
           </div>
+
         </div>
       </div>
     </section>
@@ -197,19 +212,10 @@ table.vars td:nth-child(3){color:#55554f}
 
     <!-- RESEARCH -->
     <section id="research">
-      <div class="sub">
-        <p class="lede">Sources on seamlessness, compulsion, difficulty and touch, and the books of flow photographs the projection is drawn from.</p>
+      <div class="index">
+        <figure class="ix" data-cap="Illustrative. Typographic study of the verb perturb. Author’s study, 2026."><div class="ixi"><img src="research/type-illustrative.png" alt="Illustrative typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.01)</span></div></figure><figure class="ix" data-cap="Abstract. Typographic study of the verb perturb. Author’s study, 2026."><div class="ixi"><img src="research/type-abstract.png" alt="Abstract typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.02)</span></div></figure><figure class="ix" data-cap="Emotive. Typographic study of the verb perturb. Author’s study, 2026."><div class="ixi"><img src="research/type-emotive.png" alt="Emotive typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.03)</span></div></figure>
       </div>
-      <div class="body" style="max-width:none"><h3>Texts</h3></div>
-      <div class="src"><div class="n">(01)</div><div class="t">Addiction by Design<small>Natasha Dow Schüll, 2012</small></div><div class="w">Machines tuned to hold players in the zone, where they play not to win but to stay. The model for the infinite scroll.</div></div>
-      <div class="src"><div class="n">(02)</div><div class="t">Seamful and Seamless Design in Ubiquitous Computing<small>Matthew Chalmers and Ian MacColl, 2003</small></div><div class="w">Weiser’s beautiful seams. Letting a system be itself and making its seams a resource rather than hiding them.</div></div>
-      <div class="src"><div class="n">(03)</div><div class="t">Desirable Difficulties in Theory and Practice<small>Robert A. Bjork and Elizabeth L. Bjork, 2020</small></div><div class="w">Conditions that slow us down are what make experience last. The case for friction.</div></div>
-      <div class="src"><div class="n">(04)</div><div class="t">Simulating Haptic Feedback Using Vision<small>Anatole Lécuyer, 2009</small></div><div class="w">Pseudo-haptics. Resistance felt through what is seen, the method behind the felt variables.</div></div>
-      <div class="src"><div class="n">(05)</div><div class="t">The Definition of User Experience<small>Don Norman and Jakob Nielsen</small></div><div class="w">“Without fuss or bother.” The ideal the project pushes against.</div></div>
-      <div class="body" style="max-width:none"><h3>Visual references</h3></div>
-      <div class="src"><div class="n">(06)</div><div class="t">An Album of Fluid Motion<small>Milton Van Dyke, 1982</small></div><div class="w">Flows made visible by dye, smoke and the obstacles set in their path. The language of the projection.</div></div>
-      <div class="src"><div class="n">(07)</div><div class="t">A Gallery of Fluid Motion<small>M. Samimy, K. S. Breuer, L. G. Leal and P. H. Steen, 2003</small></div><div class="w">Plates of one flow under changing conditions, the model for isolating each variable.</div></div>
-      <div class="src"><div class="n">(08)</div><div class="t">Scientific plates and figure drawings<small>Nineteenth and early twentieth century</small></div><div class="w">Ink on paper, stipple and hand-drawn contour. The drawn quality of the nine figures.</div></div>
+      <div id="lb" hidden><figure><img alt=""><figcaption></figcaption></figure></div>
     </section>
   </main>
 </div>
@@ -286,6 +292,12 @@ window.postMessage({ pts: 'want-plates' }, '*');
 
 render();
 show(location.hash.slice(1) || 'projection');
+</script>
+
+<script>
+document.querySelectorAll('.ix').forEach(f=>f.addEventListener('click',()=>{const lb=document.getElementById('lb');lb.querySelector('img').src=f.querySelector('img').src;lb.querySelector('figcaption').innerHTML=f.querySelector('.ixl span').textContent+' &nbsp;'+f.dataset.cap;lb.hidden=false;}));
+document.getElementById('lb').addEventListener('click',e=>{e.currentTarget.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').hidden=true});
 </script>
 </body>
 </html>
