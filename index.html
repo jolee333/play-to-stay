@@ -33,7 +33,7 @@ section{display:none;padding-top:96px}
 section.on{display:block}
 .sub{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap)}
 
-/* collection */
+/* album */
 .plates{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap);grid-auto-rows:4px;grid-auto-flow:row dense}
 .fig .art{position:relative;width:100%;background:var(--paper);overflow:hidden}
 .fig.live .art{background:#000}
@@ -134,7 +134,7 @@ table.vars td:nth-child(3){color:#55554f}
     <nav>
       <a data-s="proposal">Proposal</a>
       <a data-s="extension">Web Extension</a>
-      <a data-s="collection">Collection</a>
+      <a data-s="album">Album</a>
       <a data-s="research">Research</a>
     </nav>
     <div class="foot">Parts of Speech, Fall 2026<br>Harvard Graduate School of Design</div>
@@ -197,7 +197,7 @@ table.vars td:nth-child(3){color:#55554f}
     </section>
 
     <!-- PROJECTION -->
-    <section id="collection">
+    <section id="album">
       <div id="sitesview">
         <div class="sub"><p class="intro">Every session the extension records becomes a plate in <i>An Album of Scrolling Motion</i>. The plates are gathered here by the site they were scrolled on. Only the site’s name is kept, never the pages themselves.</p></div>
         <div class="cards" id="sites"></div>
@@ -225,7 +225,7 @@ table.vars td:nth-child(3){color:#55554f}
 /* ---------- sections ---------- */
 const links = [...document.querySelectorAll('nav a')];
 function show(id) {
-  if (id === 'projection') id = 'collection';   // old links to the tab's former name still land on it
+  if (id === 'projection' || id === 'collection') id = 'album';   // old links to the tab's former names still land on it
   if (!document.getElementById(id)) id = 'proposal';
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
   links.forEach(a => a.classList.toggle('on', a.dataset.s === id));
