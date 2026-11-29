@@ -223,7 +223,6 @@ table.vars td:nth-child(3){color:#55554f}
   </main>
 </div>
 
-<script src="archive.js"></script>
 <script>
 /* ---------- sections ---------- */
 const links = [...document.querySelectorAll('nav a')];
@@ -245,8 +244,8 @@ document.querySelectorAll('.chromelink').forEach(a => a.addEventListener('click'
 }));
 
 /* ---------- the archive: plates gathered by site ---------- */
-// the sample archive ships with the catalog; your own plates replace it when the extension is installed
-let PLATES = (window.PTS_ARCHIVE || []), MINE = false;
+// the plates recorded by the extension on this computer, passed in by the extension
+let PLATES = [], MINE = false;
 const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const mmss = t => { t = Math.round(t || 0); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0'); };
 const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
@@ -266,7 +265,7 @@ function render() {
       <div class="sub2">${mmss(s.secs)} · ${s.meters.toFixed(2)} m</div>
     </div>`).join('') : '<p class="empty">No sessions yet. Open the projection from the extension’s panel, scroll a site, and each finished session becomes a plate here.</p>';
   el.querySelectorAll('.card').forEach(c => c.onclick = () => openSite(c.dataset.site));
-  document.getElementById('srcnote').textContent = MINE ? 'Showing the sessions recorded by the extension on this computer.' : 'Showing a sample archive recorded during testing. With the extension installed, your own sessions appear here instead.';
+  document.getElementById('srcnote').textContent = MINE ? 'Showing the sessions recorded by the extension on this computer.' : '';
   if (OPEN) openSite(OPEN);
 }
 function openSite(site) {
@@ -301,7 +300,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlate()
 // your own plates, passed in by the extension
 window.addEventListener('message', e => {
   if (!e.data || e.data.pts !== 'plates' || !Array.isArray(e.data.plates)) return;
-  if (!e.data.plates.length && !MINE) return;          // nothing recorded yet: keep the sample
   PLATES = e.data.plates; MINE = true; render();
 });
 window.postMessage({ pts: 'want-plates' }, '*');
