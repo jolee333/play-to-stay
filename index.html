@@ -59,6 +59,14 @@ section.on{display:block}
 .card .cap span:first-child b{font-weight:400;margin-left:6px;color:var(--ink)}
 .card .sub2,.plate .sub2{font-size:var(--ts);color:var(--mute);padding-top:2px}
 .plate{grid-column:span 3}
+.plate .img{cursor:zoom-in}
+/* a plate opened large: the image fills the page on its paper, the caption beneath, click or Esc to close */
+#plb{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:var(--s3) var(--margin);cursor:zoom-out}
+#plb[hidden]{display:none}
+#plb figure{margin:0;width:min(1240px,100%)}
+#plb img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#000}
+#plb .txt{font-size:var(--t);line-height:1.5;padding-top:var(--s2);max-width:760px}
+#plb .sub2{font-size:var(--ts);color:var(--mute);padding-top:var(--s1)}
 .plate .txt{font-size:var(--ts);line-height:1.45;padding-top:10px}
 .back a{display:inline-block;font-size:var(--ts);color:var(--mute);cursor:pointer;margin-bottom:var(--s3);text-decoration:none}
 .back a::before{content:"← "}.back a:hover{color:var(--ink)}
@@ -201,6 +209,7 @@ table.vars td:nth-child(3){color:#55554f}
         <div class="sub"><div class="back"><a id="back">All sites</a></div></div>
         <div class="sub head"><div class="hname" id="aname"></div><div class="hstat" id="astat"></div></div>
         <div class="cards" id="plates"></div>
+        <div id="plb" hidden><figure><img alt=""><div class="txt"></div><div class="sub2"></div></figure></div>
       </div>
       <div class="sub"><p class="note" id="srcnote"></p></div>
     </section>
@@ -267,15 +276,27 @@ function openSite(site) {
   document.getElementById('aname').textContent = s.site;
   document.getElementById('astat').textContent = `${s.ps.length} session${s.ps.length === 1 ? '' : 's'} · ${mmss(s.secs)} · ${s.meters.toFixed(2)} m`;
   document.getElementById('plates').innerHTML = s.ps.map(p => `
-    <figure class="plate">
-      <div class="img"><img src="${p.img}" alt=""></div>
+    <figure class="plate" data-i="${s.ps.indexOf(p)}">
+      <div class="img"><img src="${p.img}" alt="Plate ${p.n}, ${esc(p.title)}"></div>
       <div class="txt"><b>${p.n}. ${esc(p.title)}.</b> ${esc(p.body)}</div>
       <div class="sub2">${mmss(p.secs)} · ${(p.meters || 0).toFixed(2)} m${p.date ? ' · ' + day(p.date) : ''}</div>
     </figure>`).join('');
+  document.querySelectorAll('#plates .plate .img').forEach(el => el.onclick = () => openPlate(s.ps[+el.parentElement.dataset.i]));
   window.scrollTo(0, 0);
 }
+// a plate opened large, for a closer look at its lines
+function openPlate(p) {
+  const lb = document.getElementById('plb');
+  lb.querySelector('img').src = p.img; lb.querySelector('img').alt = `Plate ${p.n}, ${p.title}`;
+  lb.querySelector('.txt').innerHTML = `<b>${p.n}. ${esc(p.title)}.</b> ${esc(p.body)}`;
+  lb.querySelector('.sub2').textContent = `${mmss(p.secs)} · ${(p.meters || 0).toFixed(2)} m${p.date ? ' · ' + day(p.date) : ''}`;
+  lb.hidden = false;
+}
+function closePlate() { document.getElementById('plb').hidden = true; }
 function closeSite() { OPEN = null; document.getElementById('sitesview').hidden = false; document.getElementById('albumview').hidden = true; }
 document.getElementById('back').onclick = closeSite;
+document.getElementById('plb').onclick = closePlate;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlate(); });
 
 // your own plates, passed in by the extension
 window.addEventListener('message', e => {
