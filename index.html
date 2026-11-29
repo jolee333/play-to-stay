@@ -114,15 +114,10 @@ table.vars td:nth-child(3){color:#55554f}
 
 /* research: an index sheet, one small image per cell, numbered like an archive */
 .index{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--s3);align-items:end}
-.ix{margin:0;cursor:zoom-in}
+.ix{margin:0}
 .ixl{display:flex;justify-content:space-between;font-size:var(--ts);padding-top:var(--s1)}
 .ixi{display:block}
 .ixi img{width:auto;height:auto;max-width:100%;max-height:260px;display:block}
-#lb{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:40px}
-#lb[hidden]{display:none}
-#lb figure{margin:0;max-width:min(1000px,100%);text-align:left}
-#lb img{max-width:100%;max-height:78vh;display:block}
-#lb figcaption{font-size:var(--ts);margin-top:12px;max-width:640px}
 @media (max-width:900px){.index{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s3)}}
 </style>
 </head>
@@ -213,9 +208,8 @@ table.vars td:nth-child(3){color:#55554f}
     <!-- RESEARCH -->
     <section id="research">
       <div class="index">
-        <figure class="ix" data-cap="Illustrative. Typographic study of the verb perturb. Author’s study, 2026."><div class="ixi"><img src="research/type-illustrative.png" alt="Illustrative typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.01)</span></div></figure><figure class="ix" data-cap="Abstract. Typographic study of the verb perturb. Author’s study, 2026."><div class="ixi"><img src="research/type-abstract.png" alt="Abstract typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.02)</span></div></figure><figure class="ix" data-cap="Emotive. Typographic study of the verb perturb. Author’s study, 2026."><div class="ixi"><img src="research/type-emotive.png" alt="Emotive typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.03)</span></div></figure>
+        <figure class="ix"><div class="ixi"><img src="research/type-illustrative.png" alt="Illustrative typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.01)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/type-abstract.png" alt="Abstract typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.02)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/type-emotive.png" alt="Emotive typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.03)</span></div></figure>
       </div>
-      <div id="lb" hidden><figure><img alt=""><figcaption></figcaption></figure></div>
     </section>
   </main>
 </div>
@@ -295,10 +289,5 @@ render();
 show(location.hash.slice(1) || 'proposal');   // the catalog opens on the proposal
 </script>
 
-<script>
-document.querySelectorAll('.ix').forEach(f=>f.addEventListener('click',()=>{const lb=document.getElementById('lb');lb.querySelector('img').src=f.querySelector('img').src;lb.querySelector('figcaption').innerHTML=f.querySelector('.ixl span').textContent+' &nbsp;'+f.dataset.cap;lb.hidden=false;}));
-document.getElementById('lb').addEventListener('click',e=>{e.currentTarget.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').hidden=true});
-</script>
 </body>
 </html>
