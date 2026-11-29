@@ -125,10 +125,12 @@ table.vars td:nth-child(3){color:#55554f}
 .ix{margin:0}
 .ixl{display:flex;justify-content:space-between;font-size:var(--ts);padding-top:var(--s1)}
 .ixi{display:block}
-.ixi img{width:auto;height:auto;max-width:100%;max-height:260px;display:block}
+.ixi img,.ixi canvas,.ixi svg{width:auto;height:auto;max-width:100%;max-height:260px;display:block}
 .rref{margin-top:var(--s3)}
 @media (max-width:900px){.index{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s3)}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;900&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="page">
@@ -218,7 +220,7 @@ table.vars td:nth-child(3){color:#55554f}
     <!-- RESEARCH -->
     <section id="research">
       <div class="index">
-        <figure class="ix"><div class="ixi"><img src="research/type-illustrative.png" alt="Illustrative typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.01)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/type-abstract.png" alt="Abstract typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.02)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/type-emotive.png" alt="Emotive typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.03)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/vandyke-vortex-street.jpg" alt="Kármán vortex street behind a circular cylinder" loading="lazy"></div><div class="ixl"><span>(Fig.04)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/harmonic-curves.jpg" alt="Composition of harmonic curves" loading="lazy"></div><div class="ixl"><span>(Fig.05)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/cvs-receipt.jpg" alt="A long CVS pharmacy receipt" loading="lazy"></div><div class="ixl"><span>(Fig.06)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/strava-rides.jpg" alt="Cyclist surrounded by Strava ride records" loading="lazy"></div><div class="ixl"><span>(Fig.07)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/jordan-cell-phones.jpg" alt="Chris Jordan, Cell Phones" loading="lazy"></div><div class="ixl"><span>(Fig.08)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/loading-icon.gif" alt="Loading icon" loading="lazy"></div><div class="ixl"><span>(Fig.09)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/particle-swirl.jpg" alt="Particles swirling into a vortex" loading="lazy"></div><div class="ixl"><span>(Fig.10)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/distorted-clock.jpg" alt="A distorted hand-drawn clock" loading="lazy"></div><div class="ixl"><span>(Fig.11)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/hand-plates.jpg" alt="Four photographic plates of hands" loading="lazy"></div><div class="ixl"><span>(Fig.12)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/pencil-scribble.jpg" alt="A dense pencil scribble" loading="lazy"></div><div class="ixl"><span>(Fig.13)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/same-suits.jpg" alt="Rows of the same man in a suit" loading="lazy"></div><div class="ixl"><span>(Fig.14)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/vandyke-step.jpg" alt="Streamlines bunching against a step" loading="lazy"></div><div class="ixl"><span>(Fig.15)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/vandyke-timelines.jpg" alt="Straight timelines breaking into wiggles" loading="lazy"></div><div class="ixl"><span>(Fig.16)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/gallery-trips.jpg" alt="Laminar flow tripped into turbulence by small objects" loading="lazy"></div><div class="ixl"><span>(Fig.17)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/gallery-particles.jpg" alt="Loose particles settling into a packed order" loading="lazy"></div><div class="ixl"><span>(Fig.18)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/particle-grid-study.jpg" alt="A grid of nine particle fields, from even noise to torn, swirling forms" loading="lazy"></div><div class="ixl"><span>(Fig.19)</span></div></figure>
+        <figure class="ix"><div class="ixi"><canvas id="f1" width="845" height="214" role="img" aria-label="Illustrative typographic study of perturb, decaying and reforming"></canvas></div><div class="ixl"><span>(Fig.01)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/type-abstract.png" alt="Abstract typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.02)</span></div></figure><figure class="ix"><div class="ixi"><svg id="f3" viewBox="0 0 994 921" width="994" height="921" role="img" aria-label="Emotive typographic study of perturb, one word roughening and settling"></svg></div><div class="ixl"><span>(Fig.03)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/vandyke-vortex-street.jpg" alt="Kármán vortex street behind a circular cylinder" loading="lazy"></div><div class="ixl"><span>(Fig.04)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/harmonic-curves.jpg" alt="Composition of harmonic curves" loading="lazy"></div><div class="ixl"><span>(Fig.05)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/cvs-receipt.jpg" alt="A long CVS pharmacy receipt" loading="lazy"></div><div class="ixl"><span>(Fig.06)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/strava-rides.jpg" alt="Cyclist surrounded by Strava ride records" loading="lazy"></div><div class="ixl"><span>(Fig.07)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/jordan-cell-phones.jpg" alt="Chris Jordan, Cell Phones" loading="lazy"></div><div class="ixl"><span>(Fig.08)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/loading-icon.gif" alt="Loading icon" loading="lazy"></div><div class="ixl"><span>(Fig.09)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/particle-swirl.jpg" alt="Particles swirling into a vortex" loading="lazy"></div><div class="ixl"><span>(Fig.10)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/distorted-clock.jpg" alt="A distorted hand-drawn clock" loading="lazy"></div><div class="ixl"><span>(Fig.11)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/hand-plates.jpg" alt="Four photographic plates of hands" loading="lazy"></div><div class="ixl"><span>(Fig.12)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/pencil-scribble.jpg" alt="A dense pencil scribble" loading="lazy"></div><div class="ixl"><span>(Fig.13)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/same-suits.jpg" alt="Rows of the same man in a suit" loading="lazy"></div><div class="ixl"><span>(Fig.14)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/vandyke-step.jpg" alt="Streamlines bunching against a step" loading="lazy"></div><div class="ixl"><span>(Fig.15)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/vandyke-timelines.jpg" alt="Straight timelines breaking into wiggles" loading="lazy"></div><div class="ixl"><span>(Fig.16)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/gallery-trips.jpg" alt="Laminar flow tripped into turbulence by small objects" loading="lazy"></div><div class="ixl"><span>(Fig.17)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/gallery-particles.jpg" alt="Loose particles settling into a packed order" loading="lazy"></div><div class="ixl"><span>(Fig.18)</span></div></figure><figure class="ix"><div class="ixi"><img src="research/particle-grid-study.jpg" alt="A grid of nine particle fields, from even noise to torn, swirling forms" loading="lazy"></div><div class="ixl"><span>(Fig.19)</span></div></figure>
       </div>
       <div class="body rref">
         <h3>References</h3>
@@ -327,5 +329,69 @@ render();
 show(location.hash.slice(1) || 'proposal');   // the catalog opens on the proposal
 </script>
 
+<script>
+/* Research Fig.01 and Fig.03, animated type studies */
+
+/* Fig.01 · the word erodes from the right, then reforms */
+(function(){
+  const c=document.getElementById('f1'),g=c.getContext('2d'),W=c.width,H=c.height;
+  const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');
+  let A=null;
+  // value noise, several octaves, for ragged edges and crumbling
+  const N=new Float32Array(W*H),Nc=new Float32Array(W*H);
+  (function(){const R=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);};
+    const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+      const a=R(xi,yi),b=R(xi+1,yi),c2=R(xi,yi+1),d=R(xi+1,yi+1);return a+(b-a)*u+(c2-a)*v+(a-b-c2+d)*u*v;};
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){N[y*W+x]=0.5*vn(x/22,y/22)+0.3*vn(x/7,y/7)+0.2*vn(x/2.5,y/2.5);Nc[y*W+x]=0.65*vn(x/14+40,y/14)+0.35*vn(x/5+40,y/5);}})();
+  function prep(){o.clearRect(0,0,W,H);o.fillStyle='#000';o.font='900 150px Inter, sans-serif';o.letterSpacing='18px';o.textBaseline='middle';
+    const tw=o.measureText('PERTURB').width,sc=(W-80)/tw;o.save();o.translate(40,H/2+4);o.scale(sc,sc);o.filter='blur(2.5px)';o.fillText('PERTURB',0,0);o.restore();
+    A=o.getImageData(0,0,W,H).data;}
+  const out=g.createImageData(W,H),D=out.data;
+  // decay creeps in from the right over about six seconds, holds, then slowly reverses back to the clean word
+  const UP=6,HOLD=1.5,DOWN=6,REST=1.5,T=UP+HOLD+DOWN+REST,ease=v=>v*v*(3-2*v);
+  function frame(t){
+    if(!A||!g.canvas.offsetParent){requestAnimationFrame(frame);return;}
+    const c=(t/1000)%T,d=c<UP?ease(c/UP):c<UP+HOLD?1:c<UP+HOLD+DOWN?1-ease((c-UP-HOLD)/DOWN):0;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;
+      // the decay front sweeps right to left: the right end is fully eaten at half way, the whole word by the end
+      const er=Math.min(1,Math.max(0,(d*1.6-(1-x/W))/0.6));
+      // as it decays the letters are carried on a slow travelling wave, like dye lines in a flow
+      const wy=er*7*Math.sin(x*0.022-t*0.0011)+er*3*Math.sin(x*0.061+y*0.02-t*0.0017);
+      const sx=Math.round(x+(y-H/2)*0.16*er-er*14*(Nc[i]-0.5)+er*4*Math.sin(y*0.05-t*0.0013)),sy=Math.round(y+wy);     // crumbling letters lean, drift and ripple
+      const a=sx<0||sx>=W||sy<0||sy>=H?0:A[(sy*W+sx)*4+3]/255;
+      const j=sy<0||sy>=H||sx<0||sx>=W?i:sy*W+sx;
+      const keep=a>0.45+(N[j]-0.5)*(0.1+0.5*er)+er*(Nc[j]-0.08)*1.25;
+      const k=i*4;D[k]=D[k+1]=D[k+2]=17;D[k+3]=keep?255:0;}
+    g.putImageData(out,0,0);requestAnimationFrame(frame);}
+  document.fonts.load('900 150px Inter').then(prep,prep);
+  requestAnimationFrame(frame);
+})();
+
+/* Fig.03 · one disturbed word moves through the grid */
+(function(){
+  const s=document.getElementById('f3'),NS='http://www.w3.org/2000/svg';
+  s.innerHTML='<defs><filter id="rough" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter></defs>';
+  const words=[];
+  for(let r=0;r<9;r++){const row=document.createElementNS(NS,'text');
+    row.setAttribute('x',40);row.setAttribute('y',100+r*100);row.setAttribute('font-family','Inter, Helvetica, Arial, sans-serif');row.setAttribute('font-weight','500');row.setAttribute('font-size','100');row.setAttribute('fill','#111');
+    for(let c=0;c<3;c++){const t=document.createElementNS(NS,'tspan');t.textContent=c<2?'perturb ':'perturb';row.appendChild(t);words.push(t);}
+    s.appendChild(row);}
+  // size the type so each row spans the figure, the way the original is set
+  function fit(){const rows=s.querySelectorAll('text');const w=rows[0].getComputedTextLength();if(!w)return;const fs=parseFloat(rows[0].getAttribute('font-size'))*914/w;rows.forEach(r=>r.setAttribute('font-size',fs.toFixed(1)));}
+  fit();document.fonts.ready.then(fit);
+  // only the one word in row six, third column, changes: it slowly roughens, holds, then settles back
+  const target=words[17],disp=s.querySelector('feDisplacementMap');
+  const solo=document.createElementNS(NS,'text');solo.textContent='perturb';solo.setAttribute('font-family','Inter, Helvetica, Arial, sans-serif');solo.setAttribute('font-weight','500');solo.setAttribute('fill','#111');
+  s.appendChild(solo);
+  function place(){const p=target.getStartPositionOfChar(0);solo.setAttribute('font-size',target.parentNode.getAttribute('font-size'));solo.dataset.x=p.x;solo.dataset.y=p.y;target.setAttribute('fill-opacity','0');}
+  place();document.fonts.ready.then(()=>{fit();place();});
+  const REST=2.5,CH=1.8,HOLD=1.6,T=REST+CH+HOLD+CH,ease=v=>v*v*(3-2*v);
+  function tick(t){const c=(t/1000)%T,k=c<REST?0:c<REST+CH?ease((c-REST)/CH):c<REST+CH+HOLD?1:1-ease((c-REST-CH-HOLD)/CH);
+    solo.setAttribute('transform',`translate(${solo.dataset.x},${solo.dataset.y})`);
+    disp.setAttribute('scale',(9*k).toFixed(2));if(k>0.01)solo.setAttribute('filter','url(#rough)');else solo.removeAttribute('filter');
+    requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
