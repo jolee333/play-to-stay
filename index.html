@@ -140,7 +140,7 @@ table.vars td:nth-child(3){color:#55554f}
     <nav>
       <a data-s="proposal">Proposal</a>
       <a data-s="extension">Web Extension</a>
-      <a data-s="album">Album</a>
+      <a data-s="archive">Archive</a>
       <a data-s="research">Research</a>
     </nav>
     <div class="foot">Parts of Speech, Fall 2026<br>Harvard Graduate School of Design</div>
@@ -203,9 +203,9 @@ table.vars td:nth-child(3){color:#55554f}
     </section>
 
     <!-- PROJECTION -->
-    <section id="album">
+    <section id="archive">
       <div id="sitesview">
-        <div class="sub"><p class="intro">Every site visited in a session becomes a plate in <i>An Album of Scrolling Motion</i>, even a visit of a few seconds. Plates from one sitting share a number, 12a, 12b, 12c, and are gathered here by the site they were scrolled on. Only the site’s name is kept, never the pages themselves.</p></div>
+        <div class="sub"><p class="intro">Every site visited in a session becomes a plate in <i>An Album of Scrolling Motion</i>, even a visit of a few seconds. Plates from one sitting share a number, 12a, 12b, 12c. The archive gathers the plates recorded on this computer by the site they were scrolled on. Only the site’s name is kept, never the pages themselves.</p></div>
         <div class="cards" id="sites"></div>
       </div>
       <div id="albumview" hidden>
@@ -248,7 +248,7 @@ table.vars td:nth-child(3){color:#55554f}
 /* ---------- sections ---------- */
 const links = [...document.querySelectorAll('nav a')];
 function show(id) {
-  if (id === 'projection' || id === 'collection') id = 'album';   // old links to the tab's former names still land on it
+  if (id === 'projection' || id === 'collection' || id === 'album') id = 'archive';   // old links to the tab's former names still land on it
   if (!document.getElementById(id)) id = 'proposal';
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
   links.forEach(a => a.classList.toggle('on', a.dataset.s === id));
