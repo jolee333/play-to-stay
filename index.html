@@ -205,7 +205,7 @@ table.vars td:nth-child(3){color:#55554f}
     <!-- PROJECTION -->
     <section id="album">
       <div id="sitesview">
-        <div class="sub"><p class="intro">Every session the extension records becomes a plate in <i>An Album of Scrolling Motion</i>. The plates are gathered here by the site they were scrolled on. Only the site’s name is kept, never the pages themselves.</p></div>
+        <div class="sub"><p class="intro">Every site visited in a session becomes a plate in <i>An Album of Scrolling Motion</i>, even a visit of a few seconds. Plates from one sitting share a number, 12a, 12b, 12c, and are gathered here by the site they were scrolled on. Only the site’s name is kept, never the pages themselves.</p></div>
         <div class="cards" id="sites"></div>
       </div>
       <div id="albumview" hidden>
@@ -265,6 +265,8 @@ document.querySelectorAll('.chromelink').forEach(a => a.addEventListener('click'
 }));
 
 /* ---------- the archive: plates gathered by site ---------- */
+// a plate's number: its sitting's number, with a letter when that sitting crossed several sites (12a, 12b)
+function plateNo(p) { const multi = PLATES.some(q => q.n === p.n && (q.sub || 0) > 0); return multi ? p.n + 'abcdefghijklmnopqrstuvwxyz'[Math.min(25, p.sub || 0)] : String(p.n); }
 // the plates recorded by the extension on this computer, passed in by the extension
 let PLATES = [], MINE = false;
 const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -297,8 +299,8 @@ function openSite(site) {
   document.getElementById('astat').textContent = `${s.ps.length} session${s.ps.length === 1 ? '' : 's'} · ${mmss(s.secs)} · ${s.meters.toFixed(2)} m`;
   document.getElementById('plates').innerHTML = s.ps.map(p => `
     <figure class="plate" data-i="${s.ps.indexOf(p)}">
-      <div class="img"><img src="${p.img}" alt="Plate ${p.n}, ${esc(p.title)}"></div>
-      <div class="txt"><b>${p.n}. ${esc(p.title)}.</b> ${esc(p.body)}</div>
+      <div class="img"><img src="${p.img}" alt="Plate ${plateNo(p)}, ${esc(p.title)}"></div>
+      <div class="txt"><b>${plateNo(p)}. ${esc(p.title)}.</b> ${esc(p.body)}</div>
       <div class="sub2">${mmss(p.secs)} · ${(p.meters || 0).toFixed(2)} m${p.date ? ' · ' + day(p.date) : ''}</div>
     </figure>`).join('');
   document.querySelectorAll('#plates .plate .img').forEach(el => el.onclick = () => openPlate(s.ps[+el.parentElement.dataset.i]));
@@ -307,8 +309,8 @@ function openSite(site) {
 // a plate opened large, for a closer look at its lines
 function openPlate(p) {
   const lb = document.getElementById('plb');
-  lb.querySelector('img').src = p.img; lb.querySelector('img').alt = `Plate ${p.n}, ${p.title}`;
-  lb.querySelector('.txt').innerHTML = `<b>${p.n}. ${esc(p.title)}.</b> ${esc(p.body)}`;
+  lb.querySelector('img').src = p.img; lb.querySelector('img').alt = `Plate ${plateNo(p)}, ${p.title}`;
+  lb.querySelector('.txt').innerHTML = `<b>${plateNo(p)}. ${esc(p.title)}.</b> ${esc(p.body)}`;
   lb.querySelector('.sub2').textContent = `${mmss(p.secs)} · ${(p.meters || 0).toFixed(2)} m${p.date ? ' · ' + day(p.date) : ''}`;
   lb.hidden = false;
 }
