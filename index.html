@@ -205,7 +205,6 @@ table.vars td:nth-child(3){color:#55554f}
     <!-- PROJECTION -->
     <section id="archive">
       <div id="sitesview">
-        <div class="sub"><p class="intro">Every site visited in a session becomes a plate in <i>An Album of Scrolling Motion</i>, even a visit of a few seconds. Plates from one sitting share a number, 12a, 12b, 12c. The archive gathers the plates recorded on this computer by the site they were scrolled on. Only the site’s name is kept, never the pages themselves.</p></div>
         <div class="cards" id="sites"></div>
       </div>
       <div id="albumview" hidden>
@@ -384,10 +383,13 @@ show(location.hash.slice(1) || 'proposal');   // the catalog opens on the propos
   const target=words[17],disp=s.querySelector('feDisplacementMap');
   const solo=document.createElementNS(NS,'text');solo.textContent='perturb';solo.setAttribute('font-family','Inter, Helvetica, Arial, sans-serif');solo.setAttribute('font-weight','500');solo.setAttribute('fill','#111');
   s.appendChild(solo);
-  function place(){const p=target.getStartPositionOfChar(0);solo.setAttribute('font-size',target.parentNode.getAttribute('font-size'));solo.dataset.x=p.x;solo.dataset.y=p.y;target.setAttribute('fill-opacity','0');}
-  place();document.fonts.ready.then(()=>{fit();place();});
+  // the figure can only be measured once the Research tab is showing, so it is placed (and fitted) the first time it is visible
+  let placed=false;
+  function place(){if(!s.getBoundingClientRect().width)return;try{fit();const p=target.getStartPositionOfChar(0);solo.setAttribute('font-size',target.parentNode.getAttribute('font-size'));solo.dataset.x=p.x;solo.dataset.y=p.y;target.setAttribute('fill-opacity','0');placed=true;}catch(e){}}
+  place();document.fonts.ready.then(place);
   const REST=2.5,CH=1.8,HOLD=1.6,T=REST+CH+HOLD+CH,ease=v=>v*v*(3-2*v);
   function tick(t){const c=(t/1000)%T,k=c<REST?0:c<REST+CH?ease((c-REST)/CH):c<REST+CH+HOLD?1:1-ease((c-REST-CH-HOLD)/CH);
+    if(!placed){place();if(!placed){requestAnimationFrame(tick);return;}}
     solo.setAttribute('transform',`translate(${solo.dataset.x},${solo.dataset.y})`);
     disp.setAttribute('scale',(14*k).toFixed(2));if(k>0.01)solo.setAttribute('filter','url(#rough)');else solo.removeAttribute('filter');
     requestAnimationFrame(tick);}
