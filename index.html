@@ -89,6 +89,7 @@ section.on{display:block}
 .body{grid-column:1/7;font-size:var(--t);line-height:1.6}
 .body p{margin-bottom:1em}
 .body h3{font-size:var(--ts);font-weight:400;color:var(--mute);margin:var(--s3) 0 12px;text-transform:uppercase;letter-spacing:.04em}
+.method{font-size:var(--t);line-height:1.5;margin-bottom:var(--s2);max-width:62ch}
 .refs p{font-size:var(--ts);line-height:1.5;padding-left:2em;text-indent:-2em;margin-bottom:.7em}
 
 .btn{display:inline-block;background:#ececea;padding:12px 22px;font-size:var(--t);text-decoration:none;margin:4px 0 var(--s3)}
@@ -199,7 +200,7 @@ table.vars td:nth-child(3){color:#55554f}
             <li><span>Choose Load unpacked and select the unzipped folder.</span></li>
             <li><span>Open any page, switch on a variable in the panel, and scroll.</span></li>
             <li><span>Click the extension’s icon in the toolbar to turn Play to Stay on or off. Off, every page scrolls as usual.</span></li>
-            <li><span>With the extension installed, your own sessions appear on this catalog’s Projection page.</span></li>
+            <li><span>With the extension installed, your own sessions appear on this catalog’s Archive page.</span></li>
           </ol>
           <h3>Variables</h3>
           <table class="vars">
@@ -212,6 +213,19 @@ table.vars td:nth-child(3){color:#55554f}
             <tr><td>(07)</td><td>Deposition</td><td>Each flick smudges the page like a finger through wet ink.</td></tr>
             <tr><td>(08)</td><td>Distance</td><td>A line marks every meter you travel, a bolder one every five.</td></tr>
             <tr><td>(09)</td><td>Cadence</td><td>Words scramble when the flicking turns frantic.</td></tr>
+          </table>
+          <h3>How the readings are made</h3>
+          <p class="method">The readings borrow the units of instruments, but nothing is measured from the body. Each is computed from the scroll itself, with one pixel taken as 0.264 mm, about the size of a pixel on a typical screen.</p>
+          <table class="vars">
+            <tr><td>(01)</td><td>Exertion · J</td><td>The scrolling lost to fatigue, converted to distance and treated as a push of one newton.</td></tr>
+            <tr><td>(02)</td><td>Pixels Drawn</td><td>The visible area of the page plus every row scrolled into view since the session began.</td></tr>
+            <tr><td>(03)</td><td>Burden · ×</td><td>How much heavier the scroll is than at the start, from how far into the content you have gone. It begins at 1× and approaches 3×.</td></tr>
+            <tr><td>(04)</td><td>Dilatancy · %</td><td>How stiff the surface is right now, from your pace over the last third of a second compared with an ordinary pace.</td></tr>
+            <tr><td>(05)</td><td>Elevation · %</td><td>The share of the screen covered by content rather than background, sampled across a grid of points.</td></tr>
+            <tr><td>(06)</td><td>Duration</td><td>A clock from the first scroll, kept across pages and tabs, ending after five minutes without scrolling.</td></tr>
+            <tr><td>(07)</td><td>Deposition</td><td>A count of flicks, each of which leaves a smudge.</td></tr>
+            <tr><td>(08)</td><td>Distance · m</td><td>How far the page has moved in total, in either direction.</td></tr>
+            <tr><td>(09)</td><td>Cadence · bpm</td><td>The flicks in the last twenty seconds, multiplied by three.</td></tr>
           </table>
         </div>
       </div>
@@ -332,7 +346,7 @@ function openSite(site) {
   document.getElementById('sitesview').hidden = true; document.getElementById('albumview').hidden = false;
   document.getElementById('aname').textContent = s.site;
   document.getElementById('astat').textContent = `${s.ps.length} session${s.ps.length === 1 ? '' : 's'} · ${mmss(s.secs)} · ${s.meters.toFixed(2)} m`;
-  document.getElementById('plates').innerHTML = s.ps.map(p => `
+  document.getElementById('plates').innerHTML = s.ps.slice().reverse().map(p => `   // newest plate first
     <figure class="plate" data-i="${s.ps.indexOf(p)}">
       <div class="img"><img src="${p.img}" alt="Plate ${plateNo(p)}"></div>
       <div class="txt"><b>${plateNo(p)}</b></div>
