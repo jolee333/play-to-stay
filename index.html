@@ -321,6 +321,18 @@ const mmss = t => { t = Math.round(t || 0); const h = Math.floor(t / 3600), m = 
 const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
 // a plate's caption is bare metadata, no narration: site, time, distance, the variables that were on, and the date
 const plateMeta = (p, withSite) => [withSite ? p.site : '', mmss(p.secs), (p.meters || 0).toFixed(2) + ' m', p.varText, day(p.date)].filter(Boolean).map(esc).join(' · ');
+// a plate shared from someone else's extension arrives as numbers, not a picture; it is drawn here by plate.js,
+// the same rules the extension uses, at the Album's own size
+function plateImg(p) {
+  if (p.img) return p.img;
+  if (p._img) return p._img;
+  if (!p.rec || typeof PLATE === 'undefined') return '';
+  const W = 520, H = Math.round(520 * 780 / 1640), c = document.createElement('canvas');
+  c.width = W * 2; c.height = H * 2;
+  const g = c.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0);
+  try { PLATE.draw(g, W, H, p.rec, p.T || p.secs || 1, p.seed || 7, true); p._img = c.toDataURL('image/jpeg', 0.85); } catch (e) { p._img = ''; }
+  return p._img;
+}
 function bySite() {
   const m = new Map();
   PLATES.forEach(p => { const k = p.site || 'Unrecorded site'; if (!m.has(k)) m.set(k, []); m.get(k).push(p); });
@@ -332,7 +344,7 @@ function render() {
   const sites = bySite(), el = document.getElementById('sites');
   el.innerHTML = sites.length ? sites.map((s, i) => `
     <div class="card" data-site="${esc(s.site)}">
-      <div class="img"><img src="${s.last.img}" alt=""></div>
+      <div class="img"><img src="${plateImg(s.last)}" alt=""></div>
       <div class="cap"><span>(${String(i + 1).padStart(2, '0')})<b>${esc(s.site)}</b></span><span>${s.ps.length} session${s.ps.length === 1 ? '' : 's'}</span></div>
       <div class="sub2">${mmss(s.secs)} · ${s.meters.toFixed(2)} m</div>
     </div>`).join('') : '<p class="empty">No sessions yet. Open the projection from the extension’s panel, scroll a site, and each finished session becomes a plate here.</p>';
@@ -346,9 +358,10 @@ function openSite(site) {
   document.getElementById('sitesview').hidden = true; document.getElementById('albumview').hidden = false;
   document.getElementById('aname').textContent = s.site;
   document.getElementById('astat').textContent = `${s.ps.length} session${s.ps.length === 1 ? '' : 's'} · ${mmss(s.secs)} · ${s.meters.toFixed(2)} m`;
-  document.getElementById('plates').innerHTML = s.ps.slice().reverse().map(p => `   // newest plate first
+  // newest plate first
+  document.getElementById('plates').innerHTML = s.ps.slice().reverse().map(p => `
     <figure class="plate" data-i="${s.ps.indexOf(p)}">
-      <div class="img"><img src="${p.img}" alt="Plate ${plateNo(p)}"></div>
+      <div class="img"><img src="${plateImg(p)}" alt="Plate ${plateNo(p)}"></div>
       <div class="txt"><b>${plateNo(p)}</b></div>
       <div class="sub2">${plateMeta(p, false)}</div>
     </figure>`).join('');
@@ -358,7 +371,7 @@ function openSite(site) {
 // a plate opened large, for a closer look at its lines
 function openPlate(p) {
   const lb = document.getElementById('plb');
-  lb.querySelector('img').src = p.img; lb.querySelector('img').alt = `Plate ${plateNo(p)}`;
+  lb.querySelector('img').src = plateImg(p); lb.querySelector('img').alt = `Plate ${plateNo(p)}`;
   lb.querySelector('.txt').innerHTML = `<b>${plateNo(p)}</b>`;
   lb.querySelector('.sub2').innerHTML = plateMeta(p, true);
   lb.hidden = false;
@@ -394,6 +407,7 @@ show(location.hash.slice(1) || 'proposal');   // the catalog opens on the propos
 })();
 </script>
 
+<script src="plate.js"></script>
 <script>
 /* Research Fig.01 and Fig.03, animated type studies */
 
