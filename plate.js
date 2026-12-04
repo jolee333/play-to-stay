@@ -74,6 +74,7 @@ const PLATE = (() => {
     g.lineWidth = 0.9; g.lineJoin = 'round';
     for (let k = 0; k < N; k++) {
       const yf = -20 + k * (h + 40) / (N - 1), ph = hash(k, 1) * 6.28;
+      if (Math.abs(yf - by) < 0.35 * (h + 40) / (N - 1)) continue;   // a line right on the axis would run flat into the weight and fold round it; leave it out
       g.strokeStyle = `rgba(242,242,242,${(0.55 + 0.4 * hash(k, 2)).toFixed(3)})`; g.beginPath();
       for (let i = 0; i < xs.length; i++) {
         const c = col[i], x = xs[i];
