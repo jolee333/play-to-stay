@@ -27,10 +27,14 @@ main{grid-column:4/13}
 .side hr{border:0;border-top:1px solid var(--rule);margin:0 0 var(--s2)}
 nav a{display:block;font-size:var(--t);color:var(--mute);text-decoration:none;padding:4px 0;cursor:pointer}
 nav a.on,nav a:hover{color:var(--ink)}
+nav a[hidden]{display:none}
 .side .foot{margin-top:var(--s3);font-size:var(--ts);color:var(--mute)}
 
 section{display:none;padding-top:96px}
 section.on{display:block}
+/* intro: the loop, full width of the content column, nothing else */
+.front{margin:0}
+.front video,.front img{display:block;width:100%;height:auto;background:var(--paper)}
 .sub{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap)}
 
 /* album */
@@ -138,6 +142,7 @@ table.vars td:nth-child(3){color:#55554f}
     <div class="title">Play to Stay: Perturb the Scroll</div>
     <hr>
     <nav>
+      <a data-s="intro" id="introlink" hidden>Intro</a>
       <a data-s="proposal">Proposal</a>
       <a data-s="extension">Web Extension</a>
       <a data-s="archive">Archive</a>
@@ -147,6 +152,12 @@ table.vars td:nth-child(3){color:#55554f}
   </aside>
 
   <main>
+    <!-- INTRO: a frontispiece, the work before any text. It plays intro/loop.mp4 (or intro/loop.gif).
+         Until one of those files is in the repo, the tab stays hidden and the catalog opens on the proposal. -->
+    <section id="intro">
+      <figure class="front"></figure>
+    </section>
+
     <!-- PROPOSAL -->
     <section id="proposal">
       <div class="sub">
@@ -226,11 +237,13 @@ table.vars td:nth-child(3){color:#55554f}
         <div class="refs">
           <p>Cabeen, Tim. n.d. “I Bought Two Items at CVS, Got This Ridiculous Receipt.” Facebook. https://www.facebook.com/tim.cabeen/posts/i-bought-two-items-at-cvs-got-this-ridiculous-receipt/1876492052399621/.</p>
           <p>Distorted clock drawing. n.d. Pinterest. https://i.pinimg.com/736x/24/32/51/2432511a6177acc9316698e3ec70cac5.jpg.</p>
+          <p>Drake, Aaron, Russell V. Westphal, Robert A. Kennelly Jr., and David M. Driver. 2003. “Interferometric Skin Friction Footprint for a Tripped Boundary Layer.” In <i>A Gallery of Fluid Motion</i>, edited by M. Samimy, K. S. Breuer, L. G. Leal, and P. H. Steen, 101. Cambridge: Cambridge University Press.</p>
           <p>“File:Loading Icon.gif.” n.d. Animated GIF. Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Loading_icon.gif.</p>
           <p>Gould, Meggan. 2014. <i>Surface Tension</i>. Photograph. Via Jason Kottke, “Three Artists Who Find Art in the Finger Smudges on Device Screens,” Kottke.org, May 12, 2017. https://kottke.org/tag/Meggan%20Gould.</p>
-          <p>Goold, Joseph, Charles E. Benham, Richard Kerr, and L. R. Wilberforce. 1909. <i>Harmonic Vibrations and Vibration Figures</i>. Edited by Herbert C. Newton. London: Newton and Co. Image via Anmol Govinda Rao, “Science Aesthetics,” Are.na, https://www.are.na/anmol-govinda-rao/science-aesthetics-yhd22aegf0e.</p>
+          <p>Goold, Joseph, Charles E. Benham, Richard Kerr, and L. R. Wilberforce. 1909. <i>Harmonic Vibrations and Vibration Figures</i>. Edited by Herbert C. Newton. London: Newton and Co. Digitized copy, https://math.ucr.edu/home/baez/harmonograph/Harmonic_Vibrations.pdf.</p>
           <p>Jordan, Chris. 2007. <i>Cell Phones</i>. Depicts 426,000 cell phones, equal to the number of cell phones retired in the US every day. From <i>Running the Numbers: An American Self-Portrait</i>. Designboom. https://www.designboom.com/art/running-the-numbers-by-chris-jordan/.</p>
           <p>Majewski, Adrien. 1898–99. <i>Effluvia from a Hand Resting on a Photographic Plate</i>. Photographs. Via “Images from the Last Meeting,” University of Sydney nineteenth-century study group, April 30, 2008. https://vicusyd.wordpress.com/2008/04/30/images-from-the-last-meeting/.</p>
+          <p>Olafsen, J. S., and J. S. Urbach. 2003. “Crystallization in a 2D Granular Fluid.” In <i>A Gallery of Fluid Motion</i>, edited by M. Samimy, K. S. Breuer, L. G. Leal, and P. H. Steen, 57. Cambridge: Cambridge University Press.</p>
           <p>Particle field studies. n.d. Pinterest. https://i.pinimg.com/1200x/fc/7a/77/fc7a77fe913ad7ec0a10da1156a79068.jpg.</p>
           <p>Particle swirl. n.d. Photograph.</p>
           <p>Prest, Richard. n.d. “When Every One Looks the Same, Feeling Takes Over from Fact.” LinkedIn. https://www.linkedin.com/pulse/when-every-one-looks-same-feeling-takes-over-from-fact-richard-prest/.</p>
@@ -248,7 +261,7 @@ table.vars td:nth-child(3){color:#55554f}
 const links = [...document.querySelectorAll('nav a')];
 function show(id) {
   if (id === 'projection' || id === 'collection' || id === 'album') id = 'archive';   // old links to the tab's former names still land on it
-  if (!document.getElementById(id)) id = 'proposal';
+  if (!document.getElementById(id) || (id === 'intro' && document.getElementById('introlink').hidden)) id = 'proposal';
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
   links.forEach(a => a.classList.toggle('on', a.dataset.s === id));
 }
@@ -329,7 +342,21 @@ window.addEventListener('message', e => {
 window.postMessage({ pts: 'want-plates' }, '*');
 
 render();
-show(location.hash.slice(1) || 'proposal');   // the catalog opens on the proposal
+show(location.hash.slice(1) || 'proposal');   // the catalog opens on the proposal, or on the intro once its loop exists
+
+/* ---------- intro loop ----------
+   look for the loop file; if it is there, show the Intro tab and open on it, otherwise leave everything as it was */
+(async () => {
+  const has = async u => { try { return (await fetch(u, { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) { return false; } };
+  const front = document.querySelector('.front');
+  if (await has('intro/loop.mp4')) {
+    front.innerHTML = '<video src="intro/loop.mp4" autoplay muted loop playsinline preload="auto" aria-label="A scrolling session drawn as a flow, looping"></video>';
+  } else if (await has('intro/loop.gif')) {
+    front.innerHTML = '<img src="intro/loop.gif" alt="A scrolling session drawn as a flow, looping">';
+  } else return;
+  document.getElementById('introlink').hidden = false;
+  if (!location.hash || location.hash === '#intro') show('intro');
+})();
 </script>
 
 <script>
