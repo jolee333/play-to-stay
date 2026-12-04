@@ -271,6 +271,8 @@ let PLATES = [], MINE = false;
 const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const mmss = t => { t = Math.round(t || 0); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0'); };
 const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+// a plate's caption is bare metadata, no narration: site, time, distance, the variables that were on, and the date
+const plateMeta = (p, withSite) => [withSite ? p.site : '', mmss(p.secs), (p.meters || 0).toFixed(2) + ' m', p.varText, day(p.date)].filter(Boolean).map(esc).join(' · ');
 function bySite() {
   const m = new Map();
   PLATES.forEach(p => { const k = p.site || 'Unrecorded site'; if (!m.has(k)) m.set(k, []); m.get(k).push(p); });
@@ -298,9 +300,9 @@ function openSite(site) {
   document.getElementById('astat').textContent = `${s.ps.length} session${s.ps.length === 1 ? '' : 's'} · ${mmss(s.secs)} · ${s.meters.toFixed(2)} m`;
   document.getElementById('plates').innerHTML = s.ps.map(p => `
     <figure class="plate" data-i="${s.ps.indexOf(p)}">
-      <div class="img"><img src="${p.img}" alt="Plate ${plateNo(p)}, ${esc(p.title)}"></div>
-      <div class="txt"><b>${plateNo(p)}. ${esc(p.title)}.</b> ${esc(p.body)}</div>
-      <div class="sub2">${mmss(p.secs)} · ${(p.meters || 0).toFixed(2)} m${p.date ? ' · ' + day(p.date) : ''}</div>
+      <div class="img"><img src="${p.img}" alt="Plate ${plateNo(p)}"></div>
+      <div class="txt"><b>${plateNo(p)}</b></div>
+      <div class="sub2">${plateMeta(p, false)}</div>
     </figure>`).join('');
   document.querySelectorAll('#plates .plate .img').forEach(el => el.onclick = () => openPlate(s.ps[+el.parentElement.dataset.i]));
   window.scrollTo(0, 0);
@@ -308,9 +310,9 @@ function openSite(site) {
 // a plate opened large, for a closer look at its lines
 function openPlate(p) {
   const lb = document.getElementById('plb');
-  lb.querySelector('img').src = p.img; lb.querySelector('img').alt = `Plate ${plateNo(p)}, ${p.title}`;
-  lb.querySelector('.txt').innerHTML = `<b>${plateNo(p)}. ${esc(p.title)}.</b> ${esc(p.body)}`;
-  lb.querySelector('.sub2').textContent = `${mmss(p.secs)} · ${(p.meters || 0).toFixed(2)} m${p.date ? ' · ' + day(p.date) : ''}`;
+  lb.querySelector('img').src = p.img; lb.querySelector('img').alt = `Plate ${plateNo(p)}`;
+  lb.querySelector('.txt').innerHTML = `<b>${plateNo(p)}</b>`;
+  lb.querySelector('.sub2').innerHTML = plateMeta(p, true);
   lb.hidden = false;
 }
 function closePlate() { document.getElementById('plb').hidden = true; }
