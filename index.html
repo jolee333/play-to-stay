@@ -35,6 +35,7 @@ section.on{display:block}
 /* intro: the loop, full width of the content column, nothing else */
 .front{margin:0}
 .front video,.front img{display:block;width:100%;height:auto;background:var(--paper)}
+.front:empty{aspect-ratio:16/9;background:var(--paper)}   /* until the loop exists, an empty frame of the right shape */
 .sub{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap)}
 
 /* album */
@@ -146,7 +147,7 @@ table.vars td:nth-child(3){color:#55554f}
     <div class="title">Play to Stay: Perturb the Scroll</div>
     <hr>
     <nav>
-      <a data-s="intro" id="introlink" hidden>Intro</a>
+      <a data-s="intro" id="introlink">Intro</a>
       <a data-s="proposal">Proposal</a>
       <a data-s="extension">Web Extension</a>
       <a data-s="archive">Archive</a>
@@ -282,11 +283,12 @@ table.vars td:nth-child(3){color:#55554f}
 const links = [...document.querySelectorAll('nav a')];
 function show(id) {
   if (id === 'projection' || id === 'collection' || id === 'album') id = 'archive';   // old links to the tab's former names still land on it
-  if (!document.getElementById(id) || (id === 'intro' && document.getElementById('introlink').hidden)) id = 'proposal';
+  if (!document.getElementById(id)) id = 'proposal';
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
   links.forEach(a => a.classList.toggle('on', a.dataset.s === id));
 }
-links.forEach(a => a.onclick = () => { history.replaceState(null, '', '#' + a.dataset.s); show(a.dataset.s); closeSite(); });
+// a new tab always opens at its top, wherever the last one was scrolled to
+links.forEach(a => a.onclick = () => { history.replaceState(null, '', '#' + a.dataset.s); show(a.dataset.s); closeSite(); window.scrollTo(0, 0); });
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 
 /* ---------- chrome://extensions link ---------- */
@@ -379,7 +381,8 @@ render();
 show(location.hash.slice(1) || 'proposal');   // the catalog opens on the proposal, or on the intro once its loop exists
 
 /* ---------- intro loop ----------
-   look for the loop file; if it is there, show the Intro tab and open on it, otherwise leave everything as it was */
+   the Intro tab is always there; once the loop file exists it plays in the frame and the catalog opens on it.
+   Until then the frame stays empty and the catalog opens on the proposal */
 (async () => {
   const has = async u => { try { return (await fetch(u, { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) { return false; } };
   const front = document.querySelector('.front');
@@ -388,8 +391,7 @@ show(location.hash.slice(1) || 'proposal');   // the catalog opens on the propos
   } else if (await has('intro/loop.gif')) {
     front.innerHTML = '<img src="intro/loop.gif" alt="A scrolling session drawn as a flow, looping">';
   } else return;
-  document.getElementById('introlink').hidden = false;
-  if (!location.hash || location.hash === '#intro') show('intro');
+  if (!location.hash) show('intro');
 })();
 </script>
 
