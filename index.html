@@ -307,7 +307,9 @@ let PLATES = [], MINE = false;
 const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const mmss = t => { t = Math.round(t || 0); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0'); };
 const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
-// a plate's caption is bare metadata, no narration: site, time, distance, the variables that were on, and the date
+// a plate's caption: its number and title and a few plain sentences in the voice of Van Dyke's album, written by the
+// extension from the session's own numbers, then the metadata line (site, time, distance, the variables that were on, the date)
+const plateHead = p => p.title ? `<b>${esc(plateNo(p))}. ${esc(p.title)}.</b> ${esc(p.body)}` : `<b>${esc(plateNo(p))}</b>`;
 const plateMeta = (p, withSite) => [withSite ? p.site : '', mmss(p.secs), (p.meters || 0).toFixed(2) + ' m', p.varText, day(p.date)].filter(Boolean).map(esc).join(' · ');
 // a plate shared from someone else's extension arrives as numbers, not a picture; it is drawn here by plate.js,
 // the same rules the extension uses, at the Album's own size
@@ -350,7 +352,7 @@ function openSite(site) {
   document.getElementById('plates').innerHTML = s.ps.slice().reverse().map(p => `
     <figure class="plate" data-i="${s.ps.indexOf(p)}">
       <div class="img"><img src="${plateImg(p)}" alt="Plate ${plateNo(p)}"></div>
-      <div class="txt"><b>${plateNo(p)}</b></div>
+      <div class="txt">${plateHead(p)}</div>
       <div class="sub2">${plateMeta(p, false)}</div>
     </figure>`).join('');
   document.querySelectorAll('#plates .plate .img').forEach(el => el.onclick = () => openPlate(s.ps[+el.parentElement.dataset.i]));
@@ -360,7 +362,7 @@ function openSite(site) {
 function openPlate(p) {
   const lb = document.getElementById('plb');
   lb.querySelector('img').src = plateImg(p); lb.querySelector('img').alt = `Plate ${plateNo(p)}`;
-  lb.querySelector('.txt').innerHTML = `<b>${plateNo(p)}</b>`;
+  lb.querySelector('.txt').innerHTML = plateHead(p);
   lb.querySelector('.sub2').innerHTML = plateMeta(p, true);
   lb.hidden = false;
 }
