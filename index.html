@@ -302,8 +302,10 @@ document.querySelectorAll('.chromelink').forEach(a => a.addEventListener('click'
 /* ---------- the archive: plates gathered by site ---------- */
 // a plate's number: its sitting's number, with a letter when that sitting crossed several sites (12a, 12b)
 function plateNo(p) { const multi = PLATES.some(q => q.n === p.n && (q.sub || 0) > 0); return multi ? p.n + 'abcdefghijklmnopqrstuvwxyz'[Math.min(25, p.sub || 0)] : String(p.n); }
-// the plates recorded by the extension on this computer, passed in by the extension
-let PLATES = [], MINE = false;
+// the Archive shows the plates people have shared from the extension, read from the catalog's database; with no
+// shared plates yet, it falls back to the plates recorded by the extension on this computer, if it is installed
+let PLATES = [], MINE = false, SHARED = false;
+const DB = { url: 'https://scbrmpkppwwcuuplpqix.supabase.co', key: 'sb_publishable_wbTnCXMty_zyR8rtqBM-Rg_5ZsKI0AJ' };
 const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const mmss = t => { t = Math.round(t || 0); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0'); };
 const day = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
@@ -339,7 +341,7 @@ function render() {
       <div class="sub2">${mmss(s.secs)} · ${s.meters.toFixed(2)} m</div>
     </div>`).join('') : '<p class="empty">No sessions yet. Open the projection from the extension’s panel, scroll a site, and each finished session becomes a plate here.</p>';
   el.querySelectorAll('.card').forEach(c => c.onclick = () => openSite(c.dataset.site));
-  document.getElementById('srcnote').textContent = MINE ? 'Showing the sessions recorded by the extension on this computer.' : '';
+  document.getElementById('srcnote').textContent = SHARED ? 'Plates shared from the extension by anyone who chose to share.' : MINE ? 'Showing the sessions recorded by the extension on this computer.' : '';
   if (OPEN) openSite(OPEN);
 }
 function openSite(site) {
@@ -375,8 +377,20 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlate()
 // your own plates, passed in by the extension
 window.addEventListener('message', e => {
   if (!e.data || e.data.pts !== 'plates' || !Array.isArray(e.data.plates)) return;
+  if (SHARED) return;                                   // shared plates take precedence
   PLATES = e.data.plates; MINE = true; render();
 });
+// shared plates, oldest first, each numbered in the order it was shared and drawn from its own numbers
+(async () => {
+  try {
+    const r = await fetch(DB.url + '/rest/v1/plates?select=*&order=created_at.asc&limit=1000', { headers: { apikey: DB.key, Authorization: 'Bearer ' + DB.key } });
+    if (!r.ok) return;
+    const rows = await r.json(); if (!Array.isArray(rows) || !rows.length) return;
+    PLATES = rows.map((q, i) => ({ n: i + 1, sub: 0, title: q.title, body: q.body, site: q.site, secs: q.secs, meters: q.meters,
+      varText: (q.rec && q.rec.varText) || (q.vars || []).join(', '), date: q.created_at, rec: q.rec, seed: q.rec && q.rec.seed, T: q.rec && q.rec.T }));
+    SHARED = true; MINE = false; render();
+  } catch (e) {}
+})();
 window.postMessage({ pts: 'want-plates' }, '*');
 
 render();
