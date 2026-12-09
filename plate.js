@@ -53,7 +53,7 @@ const PLATE = (() => {
   // rec: the session record; T: seconds drawn so far; frozen: a finished plate fills its frame
   function draw(g, w, h, rec, T, seedBase, frozen) {
     seedOf = seedBase;
-    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#111'; g.fillRect(0, 0, w, h);
     const span = frozen ? Math.max(1, T) : Math.max(60, T), N = 64, xs = [];
     for (let x = 0; x <= w; x += 2) xs.push(x);
     const X = t => (t / span) * w;
@@ -75,7 +75,7 @@ const PLATE = (() => {
     for (let k = 0; k < N; k++) {
       const yf = -20 + k * (h + 40) / (N - 1), ph = hash(k, 1) * 6.28;
       if (Math.abs(yf - by) < 0.35 * (h + 40) / (N - 1)) continue;   // a line right on the axis would run flat into the weight and fold round it; leave it out
-      g.strokeStyle = `rgba(242,242,242,${(0.55 + 0.4 * hash(k, 2)).toFixed(3)})`; g.beginPath();
+      g.strokeStyle = `rgba(251,251,249,${(0.55 + 0.4 * hash(k, 2)).toFixed(3)})`; g.beginPath();
       for (let i = 0; i < xs.length; i++) {
         const c = col[i], x = xs[i];
         let y = base[k * xs.length + i];
@@ -103,14 +103,14 @@ const PLATE = (() => {
       for (let e = 0; e < tur * 4; e++) {
         const fl = col[Math.min(col.length - 1, Math.round(x / 2))].floor;     // eddies stay above the floor
         const y = hash(s, e + 10) * (fl - 12), r = 2 + hash(s, e + 30) * 8 * tur, a0 = hash(s, e + 50) * 6.28;
-        g.strokeStyle = `rgba(242,242,242,${(0.15 + 0.4 * hash(s, e + 70)).toFixed(3)})`; g.beginPath(); g.arc(x, y, r, a0, a0 + 2 + hash(s, e + 90) * 2); g.stroke();
+        g.strokeStyle = `rgba(251,251,249,${(0.15 + 0.4 * hash(s, e + 70)).toFixed(3)})`; g.beginPath(); g.arc(x, y, r, a0, a0 + 2 + hash(s, e + 90) * 2); g.stroke();
       }
     }
-    g.strokeStyle = 'rgba(242,242,242,0.9)'; g.lineWidth = 1.4; g.beginPath();
+    g.strokeStyle = 'rgba(251,251,249,0.9)'; g.lineWidth = 1.4; g.beginPath();
     col.forEach((c, i) => i ? g.lineTo(xs[i], c.floor) : g.moveTo(xs[i], c.floor)); g.stroke();
-    if (rec.started !== false) { g.fillStyle = '#000'; g.beginPath(); g.arc(bx, by, a - 1, 0, 6.283); g.fill(); }
+    if (rec.started !== false) { g.fillStyle = '#111'; g.beginPath(); g.arc(bx, by, a - 1, 0, 6.283); g.fill(); }
     // smudge: stipple where the finger went, on about a third of the flicks
-    g.fillStyle = 'rgba(242,242,242,0.85)';
+    g.fillStyle = 'rgba(251,251,249,0.85)';
     rec.flicks.forEach((f, i) => {
       if (hash(i, 7) > 0.35) return;
       const sx = X(f.t), sy = f.y * h;
@@ -120,10 +120,10 @@ const PLATE = (() => {
     const src = (rec.colors && rec.colors.length) ? rec.colors : PALETTE_FLOW;
     for (const p of rec.specks) { g.fillStyle = src[Math.floor(p.c * src.length) % src.length]; g.fillRect(X(p.t) + p.dx, p.y * h, 2, 2); }
     // distance: a small bubble at every meter and a larger one every five, like the markers on a marathon course
-    g.fillStyle = '#f2f2f2';
+    g.fillStyle = '#fbfbf9';
     rec.meters.forEach((t, i) => { const major = (i + 1) % 5 === 0; g.beginPath(); g.arc(X(t), h * 0.1, major ? 3.4 : 1.2, 0, 6.283); g.fill(); });
     // now: a thin line at the leading edge while the session is live
-    if (!frozen && rec.started !== false && T < span) { g.strokeStyle = 'rgba(242,242,242,0.35)'; g.lineWidth = 1; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(X(T), 0); g.lineTo(X(T), h); g.stroke(); g.setLineDash([]); }
+    if (!frozen && rec.started !== false && T < span) { g.strokeStyle = 'rgba(251,251,249,0.35)'; g.lineWidth = 1; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(X(T), 0); g.lineTo(X(T), h); g.stroke(); g.setLineDash([]); }
   }
 
   // a compact copy of the record, small enough to store with every plate and to send when a session is shared:
