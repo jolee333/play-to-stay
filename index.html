@@ -236,7 +236,7 @@ table.vars td:nth-child(3){color:#55554f}
     <section id="research">
       <h3 class="grp">Studies</h3>
       <div class="index">
-        <figure class="ix"><div class="ixi"><canvas id="f1" width="845" height="214" role="img" aria-label="Illustrative typographic study of perturb, decaying and reforming"></canvas></div><div class="ixl"><span>(Fig.01)</span><span class="cap">Study for <i>Play to Stay</i>, 2026</span></div></figure><figure class="ix"><div class="ixi"><img src="research/type-abstract.png" alt="Abstract typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.02)</span><span class="cap">Study for <i>Play to Stay</i>, 2026</span></div></figure><figure class="ix"><div class="ixi"><svg id="f3" viewBox="0 0 994 921" width="994" height="921" role="img" aria-label="Emotive typographic study of perturb, one word roughening and settling"></svg></div><div class="ixl"><span>(Fig.03)</span><span class="cap">Study for <i>Play to Stay</i>, 2026</span></div></figure><figure class="ix"><div class="ixi"><img src="research/type-cursor.png" alt="Typographic study of perturb, letters scattered around a dot" loading="lazy"></div><div class="ixl"><span>(Fig.20)</span><span class="cap">Study for <i>Play to Stay</i>, 2026</span></div></figure>
+        <figure class="ix"><div class="ixi"><canvas id="f1" width="845" height="214" role="img" aria-label="Illustrative typographic study of perturb, decaying and reforming"></canvas></div><div class="ixl"><span>(Fig.01)</span><span class="cap">Study for <i>Play to Stay</i>, 2026</span></div></figure><figure class="ix"><div class="ixi"><img src="research/type-abstract.png" alt="Abstract typographic study of perturb" loading="lazy"></div><div class="ixl"><span>(Fig.02)</span><span class="cap">Study for <i>Play to Stay</i>, 2026</span></div></figure><figure class="ix"><div class="ixi"><svg id="f3" viewBox="0 0 994 921" width="994" height="921" role="img" aria-label="Emotive typographic study of perturb, one word roughening and settling"></svg></div><div class="ixl"><span>(Fig.03)</span><span class="cap">Study for <i>Play to Stay</i>, 2026</span></div></figure><figure class="ix"><div class="ixi"><svg id="f20" viewBox="0 0 994 921" width="994" height="921" role="img" aria-label="Typographic study of perturb, a dot knocking letters loose as it drifts through a grid of the word"></svg></div><div class="ixl"><span>(Fig.20)</span><span class="cap">Study for <i>Play to Stay</i>, 2026</span></div></figure>
       </div>
       <h3 class="grp">Material behavior</h3>
       <div class="index">
@@ -476,6 +476,55 @@ show(location.hash.slice(1) || 'proposal');   // the catalog opens on the propos
     disp.setAttribute('scale',(14*k).toFixed(2));if(k>0.01)solo.setAttribute('filter','url(#rough)');else solo.removeAttribute('filter');
     requestAnimationFrame(tick);}
   requestAnimationFrame(tick);
+})();
+/* Fig.20 · a dot drifts through the grid and the letters it passes are knocked loose, swirl around it, and settle back */
+(function(){
+  const s=document.getElementById('f20'),NS='http://www.w3.org/2000/svg';
+  s.innerHTML='';
+  const rows=[];
+  for(let r=0;r<9;r++){const row=document.createElementNS(NS,'text');
+    row.setAttribute('x',40);row.setAttribute('y',100+r*100);row.setAttribute('font-family','Inter, Helvetica, Arial, sans-serif');row.setAttribute('font-weight','500');row.setAttribute('font-size','100');row.setAttribute('fill','#111');
+    row.textContent='perturb perturb perturb';s.appendChild(row);rows.push(row);}
+  // size the type so each row spans the figure, then break every row into single letters that can each be moved
+  let L=[],FS=100;
+  const dot=document.createElementNS(NS,'circle');dot.setAttribute('fill','#111');
+  function build(){
+    if(!s.getBoundingClientRect().width)return false;
+    const w=rows[0].getComputedTextLength();if(!w)return false;FS=100*914/w;
+    rows.forEach(r=>r.setAttribute('font-size',FS.toFixed(1)));
+    L=[];
+    rows.forEach(r=>{const str=r.textContent;
+      for(let k=0;k<str.length;k++){if(str[k]===' ')continue;const p=r.getStartPositionOfChar(k),e=r.getEndPositionOfChar(k);
+        const ch=document.createElementNS(NS,'text');ch.textContent=str[k];ch.setAttribute('font-family','Inter, Helvetica, Arial, sans-serif');ch.setAttribute('font-weight','500');ch.setAttribute('font-size',FS.toFixed(1));ch.setAttribute('fill','#111');ch.setAttribute('text-anchor','middle');
+        const hx=(p.x+e.x)/2,hy=p.y-FS*0.36;   // each letter turns about its own middle
+        ch.setAttribute('dominant-baseline','central');s.appendChild(ch);
+        L.push({el:ch,hx,hy,x:hx,y:hy,vx:0,vy:0,a:0,va:0});}});
+    rows.forEach(r=>r.remove());
+    dot.setAttribute('r',(FS*0.22).toFixed(1));s.appendChild(dot);
+    return true;}
+  let built=false;
+  // the dot wanders slowly on a closed path over the whole sheet
+  const path=t=>[497+380*Math.sin(t*0.13)+70*Math.sin(t*0.41+1),470+360*Math.sin(t*0.09+2)+60*Math.cos(t*0.33)];
+  let last=0;
+  function tick(now){
+    if(!built){built=build();if(!built){requestAnimationFrame(tick);return;}document.fonts.ready.then(()=>{});}
+    if(!s.getBoundingClientRect().width){requestAnimationFrame(tick);return;}
+    const dt=Math.min(0.05,(now-last)/1000||0.016);last=now;
+    const [dx,dy]=path(now/1000),R=FS*1.3;
+    dot.setAttribute('cx',dx.toFixed(1));dot.setAttribute('cy',dy.toFixed(1));
+    for(const l of L){
+      const ox=l.hx-dx,oy=l.hy-dy,d=Math.hypot(ox,oy)||1,f=Math.exp(-(d/R)*(d/R));
+      // near the dot a letter is pushed out and around it, and turns to lie along the circle
+      const ux=ox/d,uy=oy/d,push=f*FS*1.1,swirl=f*FS*0.45;
+      const tx=l.hx+ux*push-uy*swirl,ty=l.hy+uy*push+ux*swirl;
+      let ang=Math.atan2(uy,ux)*180/Math.PI+90;ang=((ang+180)%360+360)%360-180;
+      const ta=ang*Math.min(1,f*1.6);
+      // a soft spring carries each letter there and lets it drift home once the dot has passed
+      l.vx+=((tx-l.x)*22-l.vx*7)*dt;l.vy+=((ty-l.y)*22-l.vy*7)*dt;l.va+=((ta-l.a)*22-l.va*7)*dt;
+      l.x+=l.vx*dt;l.y+=l.vy*dt;l.a+=l.va*dt;
+      l.el.setAttribute('transform',`translate(${l.x.toFixed(1)},${l.y.toFixed(1)}) rotate(${l.a.toFixed(1)})`);}
+    requestAnimationFrame(tick);}
+  document.fonts.ready.then(()=>requestAnimationFrame(tick));
 })();
 </script>
 </body>
