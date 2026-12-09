@@ -498,7 +498,7 @@ show(location.hash.slice(1) || 'proposal');   // the catalog opens on the propos
         const ch=document.createElementNS(NS,'text');ch.textContent=str[k];ch.setAttribute('font-family','Inter, Helvetica, Arial, sans-serif');ch.setAttribute('font-weight','500');ch.setAttribute('font-size',FS.toFixed(1));ch.setAttribute('fill','#111');ch.setAttribute('text-anchor','middle');
         const hx=(p.x+e.x)/2,hy=p.y-FS*0.36;   // each letter turns about its own middle
         ch.setAttribute('dominant-baseline','central');s.appendChild(ch);
-        L.push({el:ch,hx,hy,x:hx,y:hy,vx:0,vy:0,a:0,va:0});}});
+        L.push({el:ch,hx,hy,x:hx,y:hy,vx:0,vy:0,a:0,va:0,w:e.x-p.x,h:FS*0.8});}});
     rows.forEach(r=>r.remove());
     dot.setAttribute('r',(FS*0.22).toFixed(1));s.appendChild(dot);
     return true;}
@@ -522,7 +522,22 @@ show(location.hash.slice(1) || 'proposal');   // the catalog opens on the propos
       // a soft spring carries each letter there and lets it drift home once the dot has passed
       l.vx+=((tx-l.x)*22-l.vx*7)*dt;l.vy+=((ty-l.y)*22-l.vy*7)*dt;l.va+=((ta-l.a)*22-l.va*7)*dt;
       l.x+=l.vx*dt;l.y+=l.vy*dt;l.a+=l.va*dt;
-      l.el.setAttribute('transform',`translate(${l.x.toFixed(1)},${l.y.toFixed(1)}) rotate(${l.a.toFixed(1)})`);}
+    }
+    // letters never overlap, each other or the dot; every pair that touches is pushed apart along its shallower side,
+    // using each letter's box as turned, and only letters that have been knocked loose are tested
+    const rr=FS*0.22+2,moved=L.filter(l=>Math.abs(l.x-l.hx)+Math.abs(l.y-l.hy)>0.5||Math.abs(l.a)>0.5);
+    for(const l of L){const c=Math.abs(Math.cos(l.a*Math.PI/180)),sn=Math.abs(Math.sin(l.a*Math.PI/180));l.bw=(l.w*c+l.h*sn)/2;l.bh=(l.w*sn+l.h*c)/2;}
+    for(let it=0;it<10;it++){
+      for(const m of moved){
+        m.x=Math.min(994-m.bw,Math.max(m.bw,m.x));m.y=Math.min(921-m.bh,Math.max(m.bh,m.y));   // they stay inside the figure
+        const ddx=m.x-dx,ddy=m.y-dy,px=m.bw+rr-Math.abs(ddx),py=m.bh+rr-Math.abs(ddy);
+        if(px>0&&py>0){if(px<py)m.x+=Math.sign(ddx||1)*px;else m.y+=Math.sign(ddy||1)*py;}
+        for(const o of L){if(o===m)continue;
+          const ex=m.x-o.x,ey=m.y-o.y,qx=m.bw+o.bw-Math.abs(ex)-0.5,qy=m.bh+o.bh-Math.abs(ey)-0.5;
+          if(qx<=0||qy<=0)continue;
+          const still=moved.indexOf(o)<0,k=still?1:0.5;   // a letter at rest holds its place and the loose one gives way
+          if(qx<qy){const d=Math.sign(ex||1)*qx;m.x+=d*k;if(!still)o.x-=d*k;}else{const d=Math.sign(ey||1)*qy;m.y+=d*k;if(!still)o.y-=d*k;}}}}
+    for(const l of L)l.el.setAttribute('transform',`translate(${l.x.toFixed(1)},${l.y.toFixed(1)}) rotate(${l.a.toFixed(1)})`);
     requestAnimationFrame(tick);}
   document.fonts.ready.then(()=>requestAnimationFrame(tick));
 })();
