@@ -28,7 +28,7 @@ main{grid-column:4/13}
 nav a{display:block;font-size:var(--t);color:var(--mute);text-decoration:none;padding:4px 0;cursor:pointer}
 nav a.on,nav a:hover{color:var(--ink)}
 nav a[hidden]{display:none}
-.side .foot{margin-top:var(--s3);font-size:var(--ts);color:var(--mute)}
+.side .foot{position:fixed;bottom:var(--margin);margin:0;font-size:var(--ts);color:var(--mute)}   /* pinned to the bottom of the window, in the column */
 
 section{display:none;padding-top:96px}
 section.on{display:block}
@@ -115,6 +115,7 @@ table.vars td:nth-child(3){color:#55554f}
 @media (max-width:900px){
   .page{grid-template-columns:repeat(4,minmax(0,1fr));padding:16px}
   .side{grid-column:1/-1;position:static}
+  .side .foot{position:static;margin-top:var(--s3)}
   .title{height:auto;padding:8px 0 20px}
   nav{display:flex;gap:16px;flex-wrap:wrap}
   main{grid-column:1/-1}
