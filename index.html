@@ -408,7 +408,7 @@ show(location.hash.slice(1) || 'proposal');   // the catalog opens on the propos
   const has = async u => { try { return (await fetch(u, { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) { return false; } };
   const front = document.querySelector('.front');
   if (await has('intro/loop.mp4')) {
-    front.innerHTML = '<video src="intro/loop.mp4" autoplay muted loop playsinline preload="auto" aria-label="A scrolling session drawn as a flow, looping"></video>';
+    front.innerHTML = '<video src="intro/loop.mp4?v=3" autoplay muted loop playsinline preload="auto" aria-label="A scrolling session drawn as a flow, looping"></video>';
   } else if (await has('intro/loop.gif')) {
     front.innerHTML = '<img src="intro/loop.gif" alt="A scrolling session drawn as a flow, looping">';
   } else return;
