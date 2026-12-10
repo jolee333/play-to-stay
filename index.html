@@ -97,6 +97,7 @@ section.on{display:block}
 
 .btn{display:inline-block;background:#ececea;padding:12px 22px;font-size:var(--t);text-decoration:none;margin:4px 0 var(--s3)}
 .btn:hover{background:#e2e2df}
+a,nav a,.btn,button{transition:all .3s ease}   /* every hover eases */
 ol.steps{list-style:none;counter-reset:s}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:10px 0;border-top:1px solid #e3e3e0}
 ol.steps li::before{content:"(0" counter(s) ")";color:var(--mute);font-size:var(--ts);padding-top:2px}
