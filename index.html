@@ -38,7 +38,8 @@ section.on{display:block}
 /* intro: the loop, full width of the content column, nothing else */
 .front{margin:0}
 .front video,.front img{display:block;width:100%;height:auto;background:var(--paper)}
-.front:empty{aspect-ratio:16/9;background:var(--paper)}   /* until the loop exists, an empty frame of the right shape */
+.front:empty{aspect-ratio:16/9;background:var(--paper)}
+.frontcap{margin:0;padding-top:var(--s1);font-size:var(--ts);line-height:1.35;color:var(--mute)}   /* the loop's caption, set like the Research figures' */   /* until the loop exists, an empty frame of the right shape */
 .sub{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap)}
 
 /* album */
@@ -166,6 +167,7 @@ table.vars td:nth-child(3){color:#55554f}
          Until one of those files is in the repo, the tab stays hidden and the catalog opens on the proposal. -->
     <section id="intro">
       <figure class="front"></figure>
+      <p class="frontcap">An ordinarily weightless interaction takes on material form. Through agitation or delight, attention returns to the act of scrolling.</p>
     </section>
 
     <!-- PROPOSAL -->
