@@ -35,11 +35,6 @@ nav a[hidden]{display:none}
 
 section{display:none;padding-top:96px}
 section.on{display:block}
-/* intro: the loop, full width of the content column, nothing else */
-.front{margin:0}
-.front video,.front img{display:block;width:100%;height:auto;background:var(--paper)}
-.front:empty{aspect-ratio:16/9;background:var(--paper)}
-.frontcap{margin:0;padding-top:var(--s1);font-size:var(--ts);line-height:1.35;color:#1c1c1a}   /* the loop's caption, set like the Research figures' */   /* until the loop exists, an empty frame of the right shape */
 .sub{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap)}
 
 /* album */
@@ -154,7 +149,6 @@ table.vars td:nth-child(3){color:#55554f}
     <div class="title">Play to Stay: Perturb the Scroll</div>
     <hr>
     <nav>
-      <a data-s="intro" id="introlink">Intro</a>
       <a data-s="proposal">Proposal</a>
       <a data-s="extension">Web Extension</a>
       <a data-s="archive">Archive</a>
@@ -164,13 +158,6 @@ table.vars td:nth-child(3){color:#55554f}
   </aside>
 
   <main>
-    <!-- INTRO: a frontispiece, the work before any text. It plays intro/loop.mp4 (or intro/loop.gif).
-         Until one of those files is in the repo, the tab stays hidden and the catalog opens on the proposal. -->
-    <section id="intro">
-      <figure class="front"></figure>
-      <p class="frontcap">An ordinarily weightless interaction takes on material form. Through agitation or delight, attention returns to the act of scrolling.</p>
-    </section>
-
     <!-- PROPOSAL -->
     <section id="proposal">
       <div class="sub">
@@ -406,21 +393,8 @@ window.addEventListener('message', e => {
 window.postMessage({ pts: 'want-plates' }, '*');
 
 render();
-show(location.hash.slice(1) || 'proposal');   // the catalog opens on the proposal, or on the intro once its loop exists
+show(location.hash.slice(1) || 'proposal');   // the catalog opens on the proposal
 
-/* ---------- intro loop ----------
-   the Intro tab is always there; once the loop file exists it plays in the frame and the catalog opens on it.
-   Until then the frame stays empty and the catalog opens on the proposal */
-(async () => {
-  const has = async u => { try { return (await fetch(u, { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) { return false; } };
-  const front = document.querySelector('.front');
-  if (await has('intro/loop.mp4')) {
-    front.innerHTML = '<video src="intro/loop.mp4?v=4" autoplay muted loop playsinline preload="auto" aria-label="A scrolling session drawn as a flow, looping"></video>';
-  } else if (await has('intro/loop.gif')) {
-    front.innerHTML = '<img src="intro/loop.gif" alt="A scrolling session drawn as a flow, looping">';
-  } else return;
-  if (!location.hash) show('intro');
-})();
 </script>
 
 <script src="plate.js"></script>
